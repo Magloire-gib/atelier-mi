@@ -384,16 +384,6 @@ function printInvoice(id){
  const x=db.invoices.find(i=>i.id===id);if(!x)return;
  const w=window.open("","_blank");if(!w){alert("Autorisez les fenêtres contextuelles pour imprimer.");return;}
  w.document.write(`<html><head><title>${esc(x.kind)} ${esc(x.number)}</title><style>body{font-family:Arial;padding:35px;color:#172033}h1{color:#167eb5}hr{margin:25px 0}p{line-height:1.7}.total{font-size:22px;font-weight:bold;margin-top:30px}</style></head><body><h1>ATELIER MI</h1><p>Maintenance informatique</p><hr><h2>${esc(x.kind)} : ${esc(x.number)}</h2><p><b>Client :</b> ${esc(x.client)}<br><b>Date :</b> ${esc(x.date||"")}</p><hr><h3>Description</h3><p>${esc(x.description)}</p><p class="total">Montant : ${money(x.amount)}</p><p>Statut : ${esc(x.status)}</p><hr><p>Merci pour votre confiance.</p><script>window.print();<\/script>
-<script>
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => {
-      console.warn("Atelier MI : installation hors ligne indisponible", err);
-    });
-  });
-}
-</script>
-
 </body></html>`);w.document.close();
 }
 try {
@@ -402,6 +392,15 @@ try {
  console.error("Atelier MI : erreur au chargement de l’interface", error);
  const area = document.getElementById("pageContent");
  if(area) area.innerHTML = `<section class="panel"><h3>Impossible d’afficher le tableau de bord</h3><p style="color:var(--muted);font-size:13px;line-height:1.6">Les données locales semblent contenir un ancien format. Recharge la page. Si le problème persiste, ouvre Paramètres / Sauvegarde ou contacte le support avec cette capture.</p><button class="btn" onclick="localStorage.removeItem(DB_KEY);location.reload()">Réinitialiser les données locales</button><p style="font-size:11px;color:var(--muted)">Attention : cette action efface uniquement les données enregistrées sur ce navigateur.</p></section>`;
+}
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Atelier MI : installation hors ligne indisponible", err);
+    });
+  });
 }
 </script>
 </body>
