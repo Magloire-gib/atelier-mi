@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Atelier MI — Maintenance informatique</title>
+<style>
+:root{
+  --bg:#090909;--panel:#171717;--panel2:#222222;--line:#343434;
+  --text:#f5f5f5;--muted:#aaaaaa;--blue:#ff941a;--blue2:#e87500;
+  --green:#34d399;--orange:#ffad33;--red:#fb7185;--radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;height:100vh;overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{height:100vh;min-height:0;display:flex}
+.sidebar{width:250px;background:#101010;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x}
+.brand{padding:5px 10px 24px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.brand h1{font-size:23px;letter-spacing:1px;margin:0}.brand h1 span{color:var(--blue)}
+.brand p{color:var(--muted);font-size:11px;margin:6px 0 0}
+.nav-label{font-size:10px;color:#9a784e;text-transform:uppercase;letter-spacing:1.5px;padding:12px 10px 7px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#c8c8c8;text-align:left;padding:11px 12px;border-radius:9px;font-size:13px;display:flex;gap:11px;align-items:center}
+.nav button:hover,.nav button.active{background:#3b230d;color:var(--blue)}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding:18px 10px 4px;color:var(--muted);font-size:11px;line-height:1.6}
+.main{margin-left:250px;width:calc(100% - 250px);padding:26px;max-width:1600px;height:100vh;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+.topbar h2{margin:0;font-size:25px}.topbar p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.top-actions{display:flex;gap:9px;align-items:center}
+.user-chip{background:var(--panel);border:1px solid var(--line);padding:9px 12px;border-radius:30px;font-size:12px;color:#c7d7e9}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue2);color:white;font-weight:600;font-size:12px}
+.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#333333;color:#d9e8f8}.btn.danger{background:#8f3041}.btn.success{background:#147a60}
+.btn.small{padding:7px 10px;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:29px;font-weight:700;color:var(--blue);margin:11px 0 5px}.stat .hint{font-size:11px;color:#999999}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin-bottom:18px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.panel h3{font-size:16px;margin:0}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.field,.search{background:#111111;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:none;min-width:0}
+.field:focus,.search:focus{border-color:var(--blue)}
+.search{width:min(290px,100%)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #353535;font-size:12px;vertical-align:top}
+th{color:#aaaaaa;font-weight:600;background:#242424}
+td{color:#d7e4f3}tr:last-child td{border-bottom:0}
+.empty{text-align:center;padding:35px 12px;color:var(--muted);font-size:13px}
+.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;background:#452a0d;color:#8edbff}
+.badge.green{background:#123d36;color:#7ce6c0}.badge.orange{background:#49391b;color:#ffd875}.badge.red{background:#482432;color:#ff9aaa}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick{background:#202020;border:1px solid var(--line);border-radius:11px;padding:15px;text-align:left;color:var(--text)}
+.quick strong{display:block;font-size:13px;margin:7px 0 4px}.quick small{color:var(--muted);font-size:11px}
+.quick .qico{font-size:20px}
+.note{background:#30200f;border:1px solid #654018;color:#b9dff5;padding:13px;border-radius:10px;font-size:12px;line-height:1.5}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:50;padding:16px;overflow:auto}
+.modal.show{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:15px;width:min(680px,100%);margin:20px auto;padding:20px;max-height:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:11px;color:#c8c8c8}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:#101010;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:13px}
+.form-group textarea{min-height:85px;resize:vertical}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;bottom:20px;right:20px;background:#153d38;border:1px solid #26745e;color:#c8ffea;padding:12px 16px;border-radius:10px;z-index:100;display:none;font-size:12px;box-shadow:0 8px 30px #0006}
+.hidden{display:none!important}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.report-box{background:#202020;border:1px solid var(--line);padding:16px;border-radius:10px}
+.report-box strong{font-size:24px;color:var(--blue);display:block;margin-top:8px}
+.footer{text-align:center;color:#607994;font-size:10px;padding:20px}
+
+.knowledge-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.knowledge-tools .search{flex:1;min-width:180px}
+.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.library-card{background:#202020;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:9px}
+.library-card h4{font-size:14px;margin:0;color:#fff}
+.library-card p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+.library-meta{display:flex;gap:6px;flex-wrap:wrap}
+.library-tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#3b230d;color:#ffbd70}
+.library-card details{border-top:1px solid var(--line);padding-top:9px;margin-top:2px}
+.library-card summary{cursor:pointer;color:var(--blue);font-size:12px;font-weight:700}
+.library-card details h5{font-size:12px;color:#ffbd70;margin:12px 0 4px}
+.library-card details p{color:#d4d4d4}
+.library-card details code{color:#ffd08b;background:#111;padding:2px 4px;border-radius:4px}
+.knowledge-section-title{font-size:15px;margin:0 0 12px}
+.mobile-menu{display:none}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{width:82px;height:100vh;inset:0 auto 0 0;padding:12px 6px;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x;background:#101010;border-right:1px solid var(--line);border-top:0}
+ .brand{padding:5px 2px 14px;margin-bottom:10px;text-align:center}
+ .brand h1{font-size:12px;letter-spacing:0}
+ .brand h1 span{color:var(--blue)}
+ .brand p{display:none}
+ .nav-label,.sidebar-bottom{display:none}
+ .nav{display:flex;flex-direction:column;gap:5px}
+ .nav button{padding:10px 3px;width:100%;display:flex;flex-direction:column;gap:5px;text-align:center;font-size:9px;border-radius:8px;line-height:1.15}
+ .nav .ico{font-size:18px;width:auto}
+ .main{margin-left:82px;width:calc(100% - 82px);padding:16px 10px 24px;height:100vh;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+ .topbar{align-items:flex-start;margin-bottom:16px;gap:8px}.topbar h2{font-size:18px}.topbar p{font-size:10px}
+ .user-chip{display:none}.top-actions .btn{padding:8px;font-size:10px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px}.stat .value{font-size:22px}
+ .panel{padding:12px}.quick-grid{grid-template-columns:1fr 1fr}
+ .form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}
+ .modal{padding:8px}.modal-box{padding:13px;margin:8px auto}
+ .report-grid{grid-template-columns:1fr 1fr}
+ .library-grid{grid-template-columns:1fr}
+}
+@media print{
+ body{background:white;color:black}.sidebar,.topbar,.no-print,.modal,.footer{display:none!important}
+ .main{margin:0;width:100%;padding:0}.panel,.stat{background:white;color:black;border:1px solid #ccc;break-inside:avoid}
+ th,td{color:black;border-color:#ccc}th{background:#eee}
+}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><h1>ATELIER <span>MI</span></h1><p>Maintenance informatique</p></div>
+  <div class="nav-label">Espace de travail</div>
+  <nav class="nav" id="navigation">
+    <button class="active" data-page="dashboard" title="Accueil"><span class="ico">▦</span>Accueil</button>
+    <button data-page="clients" title="Clients"><span class="ico">♙</span>Clients</button>
+    <button data-page="devices" title="Appareils"><span class="ico">▣</span>Appareils</button>
+    <button data-page="interventions" title="Interventions"><span class="ico">🔧</span>Interventions</button>
+    <button data-page="diagnostics" title="Diagnostics"><span class="ico">⌕</span>Diagnostics</button>
+    <button data-page="knowledge" title="Connaissances"><span class="ico">▤</span>Connaissances</button>
+    <button data-page="stock" title="Stock"><span class="ico">▦</span>Stock</button>
+    <button data-page="invoices"><span class="ico">▧</span>Devis & factures</button>
+    <button data-page="reports" title="Rapports"><span class="ico">▥</span>Rapports</button>
+    <button data-page="settings" title="Paramètres"><span class="ico">⚙</span>Sauvegarde</button>
+  </nav>
+  <div class="sidebar-bottom">Atelier MI · Version 1.0<br>Vos interventions, organisées.</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div><h2 id="pageTitle">Tableau de bord</h2><p id="pageSubtitle">Vue générale de votre activité.</p></div>
+    <div class="top-actions"><span class="user-chip">● Mode hors connexion</span><button class="btn" id="headerAdd">+ Ajouter</button></div>
+  </header>
+  <div id="pageContent"></div>
+  <div class="footer">© 2026 Atelier MI — Outil de gestion de maintenance informatique</div>
+</main>
+</div>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <div class="modal-head"><h3 id="modalTitle">Ajouter</h3><button class="btn secondary small" id="modalClose" type="button">Fermer ✕</button></div>
+  <form id="dataForm"><div class="form-grid" id="formFields"></div><div class="form-actions"><button class="btn secondary" type="button" id="cancelForm">Annuler</button><button class="btn" type="submit">Enregistrer</button></div></form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DB_KEY = "atelierMI_full_v1";
+const emptyDB = {clients:[],devices:[],interventions:[],diagnostics:[],knowledge:[],stock:[],invoices:[]};
+let db = loadDB();
+let currentPage = "dashboard";
+let editing = null;
+let activeCollection = null;
+const builtInLibrary = [{"id": "c01", "title": "Méthode générale de diagnostic", "category": "Méthode de dépannage", "level": "Débutant", "summary": "Adopter une méthode avant de remplacer des pièces.", "sections": [{"heading": "1. Recueillir les informations", "body": "Demander ce qui se passe, depuis quand, dans quelles circonstances et si un changement récent a eu lieu."}, {"heading": "2. Observer", "body": "Noter les voyants, bruits, messages d’erreur, températures et comportements inhabituels."}, {"heading": "3. Vérifier les éléments simples", "body": "Contrôler alimentation, câbles, prises, périphériques et paramètres évidents."}, {"heading": "4. Isoler la cause", "body": "Tester une hypothèse à la fois. Éviter de modifier plusieurs éléments simultanément."}, {"heading": "5. Corriger et valider", "body": "Appliquer la correction, redémarrer si nécessaire et refaire un test complet."}, {"heading": "6. Documenter", "body": "Noter la panne, les vérifications, la cause retenue et la solution."}]}, {"id": "c02", "title": "Sécurité avant intervention", "category": "Fiche technique", "level": "Débutant", "summary": "Protéger la personne et le matériel pendant une intervention.", "sections": [{"heading": "Avant d’ouvrir", "body": "Éteindre l’appareil, débrancher le chargeur et les périphériques. Pour un ordinateur de bureau, couper l’alimentation et débrancher le câble secteur."}, {"heading": "Électricité statique", "body": "Travailler sur une surface propre et non conductrice. Se décharger de l’électricité statique avant de toucher les composants et utiliser un bracelet antistatique correctement relié."}, {"heading": "Précautions", "body": "Ne jamais ouvrir un bloc d’alimentation. Ne pas intervenir sur une batterie gonflée ou endommagée. Ne jamais forcer un connecteur."}, {"heading": "Organisation", "body": "Photographier les branchements si utile, ranger les vis et manipuler les composants par les bords."}]}, {"id": "c03", "title": "Les composants d’un ordinateur", "category": "Cours essentiel", "level": "Débutant", "summary": "Comprendre le rôle des principaux composants.", "sections": [{"heading": "Carte mère", "body": "Relie les composants et permet leur communication."}, {"heading": "Processeur (CPU)", "body": "Exécute les instructions et effectue les calculs."}, {"heading": "Mémoire vive (RAM)", "body": "Stocke temporairement les données utilisées par les programmes. Elle se vide lorsque l’ordinateur est éteint."}, {"heading": "Stockage", "body": "Le HDD ou le SSD conserve Windows, les logiciels et les fichiers même lorsque l’appareil est éteint."}, {"heading": "Alimentation et batterie", "body": "Fournissent l’énergie nécessaire au fonctionnement."}, {"heading": "Refroidissement", "body": "Dissipe la chaleur produite par le processeur et les autres composants."}]}, {"id": "c04", "title": "Comprendre la mémoire RAM", "category": "Cours matériel", "level": "Débutant", "summary": "Identifier le rôle de la RAM et les symptômes possibles d’un problème.", "sections": [{"heading": "Rôle", "body": "La RAM est une mémoire temporaire utilisée par le système et les applications en cours d’exécution."}, {"heading": "Manque de RAM", "body": "Peut provoquer des ralentissements lorsque plusieurs applications sont ouvertes. Ce symptôme ne prouve pas à lui seul que la RAM est défectueuse."}, {"heading": "Panne possible", "body": "Des erreurs mémoire, des redémarrages ou des écrans bleus peuvent avoir plusieurs causes, dont une RAM instable."}, {"heading": "Vérifications", "body": "Consulter la quantité détectée dans Windows, vérifier la compatibilité avant tout remplacement et utiliser un outil de test mémoire adapté."}, {"heading": "Précaution", "body": "Éteindre et débrancher l’ordinateur avant de retirer ou remettre une barrette."}]}, {"id": "c05", "title": "HDD et SSD : différences", "category": "Cours matériel", "level": "Débutant", "summary": "Distinguer les deux grandes familles de stockage.", "sections": [{"heading": "HDD", "body": "Stockage magnétique avec pièces mécaniques. Généralement moins rapide et sensible aux chocs lorsqu’il fonctionne."}, {"heading": "SSD", "body": "Stockage électronique sans pièces mécaniques. En général plus rapide et plus résistant aux vibrations."}, {"heading": "Symptômes", "body": "Un démarrage lent peut venir du stockage, mais aussi de Windows, des programmes au démarrage ou d’un manque de mémoire."}, {"heading": "Diagnostic", "body": "Vérifier l’état de santé avec un outil fiable, écouter les bruits anormaux d’un HDD et sauvegarder les données dès qu’une défaillance est suspectée."}, {"heading": "Important", "body": "Ne pas lancer de réparations lourdes sur un disque qui montre des signes de panne avant d’avoir sécurisé les données."}]}, {"id": "c06", "title": "BIOS et UEFI", "category": "Cours système", "level": "Intermédiaire", "summary": "Comprendre le micrologiciel qui initialise le matériel.", "sections": [{"heading": "Fonction", "body": "Le BIOS/UEFI initialise les composants essentiels et prépare le démarrage du système."}, {"heading": "Accès", "body": "La touche varie selon le fabricant : souvent F2, F10, F12, Échap ou Suppr. Consulter la documentation du modèle."}, {"heading": "Ordre de démarrage", "body": "Permet de choisir le périphérique de démarrage, par exemple le SSD ou une clé USB."}, {"heading": "Réglages sensibles", "body": "Ne pas modifier au hasard Secure Boot, le mode SATA, TPM ou les paramètres de démarrage."}, {"heading": "Diagnostic", "body": "Si le disque n’est pas détecté dans l’UEFI, vérifier le disque et sa connexion avant d’accuser Windows."}]}, {"id": "c07", "title": "Windows ne démarre pas", "category": "Procédure de dépannage", "level": "Intermédiaire", "summary": "Procéder par étapes lorsqu’un PC reste bloqué au démarrage.", "sections": [{"heading": "Observer le symptôme", "body": "Distinguer absence totale d’alimentation, écran noir, logo bloqué, boucle de redémarrage et message d’erreur."}, {"heading": "Vérifier les périphériques", "body": "Débrancher les périphériques USB non indispensables puis réessayer."}, {"heading": "Accéder à l’environnement de récupération", "body": "Utiliser les options de récupération Windows lorsque disponibles."}, {"heading": "Réparation", "body": "Essayer d’abord les options de réparation du démarrage et la restauration système si un point existe."}, {"heading": "Données", "body": "Avant une réinstallation ou une opération destructive, vérifier la sauvegarde des fichiers du client."}]}, {"id": "c08", "title": "Vérifier et réparer des fichiers Windows", "category": "Commandes Windows", "level": "Intermédiaire", "summary": "Utiliser SFC et DISM avec discernement.", "sections": [{"heading": "Vérification SFC", "body": "Ouvrir le terminal ou l’invite de commandes en administrateur puis exécuter : sfc /scannow"}, {"heading": "Rôle", "body": "SFC vérifie les fichiers système protégés et tente de réparer les fichiers endommagés."}, {"heading": "DISM", "body": "Sur Windows 10/11, la commande DISM /Online /Cleanup-Image /RestoreHealth peut réparer l’image système utilisée par SFC."}, {"heading": "Ordre pratique", "body": "Si nécessaire, exécuter DISM, attendre la fin, puis relancer sfc /scannow."}, {"heading": "Limite", "body": "Ces commandes ne réparent pas une panne physique de disque, de RAM ou de carte mère."}]}, {"id": "c09", "title": "Gestionnaire de périphériques et pilotes", "category": "Windows et pilotes", "level": "Débutant", "summary": "Repérer un périphérique et vérifier son pilote.", "sections": [{"heading": "Ouvrir", "body": "Clic droit sur Démarrer puis Gestionnaire de périphériques, ou exécuter devmgmt.msc."}, {"heading": "Observer", "body": "Un triangle jaune peut signaler un problème. Un périphérique absent peut aussi être désactivé, non détecté ou caché."}, {"heading": "Identifier", "body": "Consulter les propriétés et les identifiants matériels pour identifier précisément le composant."}, {"heading": "Installer", "body": "Privilégier le site du fabricant du PC ou du composant et choisir le pilote correspondant au modèle et à Windows."}, {"heading": "Après installation", "body": "Redémarrer si nécessaire et vérifier que le périphérique fonctionne."}]}, {"id": "c10", "title": "Diagnostiquer une connexion réseau", "category": "Réseau et commandes", "level": "Débutant", "summary": "Suivre une démarche simple pour une panne Internet.", "sections": [{"heading": "Définir la panne", "body": "Vérifier si un seul appareil est touché ou si tous les appareils sont sans connexion."}, {"heading": "Vérifier le lien", "body": "Contrôler câble Ethernet, Wi-Fi activé, mode avion et voyants du routeur."}, {"heading": "Adresse IP", "body": "Exécuter ipconfig /all pour consulter les interfaces et les paramètres IP."}, {"heading": "Tester la connexion", "body": "Essayer ping 127.0.0.1, puis ping vers la passerelle locale, puis vers une adresse Internet connue."}, {"heading": "Interpréter", "body": "Si l’adresse IP commence par 169.254, l’appareil n’a probablement pas reçu d’adresse du serveur DHCP."}, {"heading": "Prudence", "body": "Un échec de ping ne prouve pas toujours une coupure : certains équipements bloquent les requêtes ping."}]}, {"id": "c11", "title": "Commandes réseau utiles", "category": "Commandes Windows", "level": "Intermédiaire", "summary": "Quelques commandes de diagnostic à connaître.", "sections": [{"heading": "ipconfig", "body": "Affiche la configuration IP des interfaces."}, {"heading": "ipconfig /all", "body": "Affiche des détails comme adresse physique, DHCP et DNS."}, {"heading": "ipconfig /release puis ipconfig /renew", "body": "Libère puis demande une nouvelle configuration DHCP sur les interfaces concernées."}, {"heading": "ipconfig /flushdns", "body": "Vide le cache du résolveur DNS local."}, {"heading": "ping adresse", "body": "Teste la réponse réseau d’une destination."}, {"heading": "tracert nom-de-domaine", "body": "Affiche les étapes du trajet réseau vers une destination."}, {"heading": "nslookup nom-de-domaine", "body": "Interroge le DNS pour résoudre un nom."}]}, {"id": "c12", "title": "Wi-Fi absent sur un ordinateur", "category": "Fiche de dépannage", "level": "Intermédiaire", "summary": "Vérifier pourquoi l’option Wi-Fi n’apparaît plus.", "sections": [{"heading": "Contrôles simples", "body": "Vérifier le mode avion, le raccourci Wi-Fi et les paramètres réseau."}, {"heading": "Gestionnaire de périphériques", "body": "Chercher une carte réseau sans fil, y compris dans les périphériques cachés."}, {"heading": "Services Windows", "body": "Vérifier que le service Configuration automatique WLAN n’est pas désactivé."}, {"heading": "Pilote", "body": "Identifier le modèle exact de la carte et installer le pilote approprié depuis une source fiable."}, {"heading": "Matériel", "body": "Si la carte reste absente, envisager une désactivation dans l’UEFI, une carte débranchée ou une panne matérielle. Ne conclure qu’après vérification."}]}, {"id": "c13", "title": "Sécurité : reconnaître un logiciel malveillant", "category": "Sécurité informatique", "level": "Débutant", "summary": "Réagir prudemment à un comportement suspect.", "sections": [{"heading": "Signes possibles", "body": "Fenêtres publicitaires inhabituelles, redirections, programmes inconnus ou ralentissements soudains. Ces signes ne suffisent pas à confirmer une infection."}, {"heading": "Premières mesures", "body": "Éviter de saisir des mots de passe sur un appareil suspect et déconnecter le réseau si une activité malveillante semble active."}, {"heading": "Analyse", "body": "Utiliser un antivirus reconnu et à jour. Lancer une analyse complète ou hors ligne selon le cas."}, {"heading": "Après nettoyage", "body": "Mettre Windows et les applications à jour, vérifier les extensions du navigateur et changer les mots de passe depuis un appareil sain si nécessaire."}, {"heading": "Prévention", "body": "Éviter les logiciels piratés, pièces jointes inattendues et téléchargements provenant de sources douteuses."}]}, {"id": "c14", "title": "Sauvegarde des données du client", "category": "Bonne pratique", "level": "Débutant", "summary": "Protéger les fichiers avant une réparation risquée.", "sections": [{"heading": "Avant intervention", "body": "Demander au client quelles données sont importantes et obtenir son accord avant toute copie ou manipulation."}, {"heading": "Choisir le support", "body": "Utiliser un disque externe ou un emplacement de sauvegarde fiable avec suffisamment d’espace."}, {"heading": "Vérifier", "body": "Contrôler que les fichiers copiés s’ouvrent et que les dossiers importants sont présents."}, {"heading": "Confidentialité", "body": "Ne consulter que les fichiers nécessaires à l’intervention et protéger les données personnelles."}, {"heading": "Avant réinstallation", "body": "Ne jamais formater ou réinstaller Windows sans accord clair et sauvegarde vérifiée."}]}, {"id": "c15", "title": "Entretien préventif d’un ordinateur", "category": "Maintenance préventive", "level": "Débutant", "summary": "Réduire les risques de surchauffe et de panne.", "sections": [{"heading": "Extérieur", "body": "Nettoyer l’écran et le clavier avec des produits adaptés, sans pulvériser directement du liquide."}, {"heading": "Aération", "body": "Ne pas obstruer les entrées et sorties d’air. Utiliser l’ordinateur sur une surface stable."}, {"heading": "Ventilation interne", "body": "Le nettoyage interne doit être réalisé appareil éteint et débranché, avec des outils adaptés."}, {"heading": "Logiciel", "body": "Maintenir le système et les logiciels à jour, supprimer les programmes inutiles avec précaution."}, {"heading": "Suivi", "body": "Surveiller les températures, bruits inhabituels et performances. Noter les interventions réalisées."}]}, {"id": "c16", "title": "Imprimante : premières vérifications", "category": "Périphériques", "level": "Débutant", "summary": "Résoudre les problèmes d’impression les plus courants.", "sections": [{"heading": "Contrôles", "body": "Vérifier l’alimentation, le papier, les cartouches/toners, les voyants et l’absence de bourrage."}, {"heading": "Connexion", "body": "Contrôler USB ou réseau et confirmer que le PC utilise la bonne imprimante."}, {"heading": "File d’attente", "body": "Ouvrir la file d’impression et supprimer les tâches bloquées si cela est approprié."}, {"heading": "Pilote", "body": "Vérifier le pilote et le modèle exact de l’imprimante."}, {"heading": "Test", "body": "Imprimer une page de test depuis Windows pour séparer un problème applicatif d’un problème général."}]}, {"id": "c17", "title": "Invite de commandes et PowerShell", "category": "Outils Windows", "level": "Intermédiaire", "summary": "Différencier deux outils utiles au diagnostic.", "sections": [{"heading": "Invite de commandes (CMD)", "body": "Interpréteur historique permettant notamment d’exécuter ipconfig, ping, chkdsk et sfc."}, {"heading": "PowerShell", "body": "Environnement plus moderne et puissant pour automatiser des tâches et administrer Windows."}, {"heading": "Droits administrateur", "body": "Certaines commandes nécessitent une ouverture en tant qu’administrateur."}, {"heading": "Prudence", "body": "Lire et comprendre une commande avant de l’exécuter, surtout si elle supprime, formate ou modifie des paramètres."}]}, {"id": "c18", "title": "Lire un écran bleu Windows", "category": "Fiche de dépannage", "level": "Intermédiaire", "summary": "Collecter des indices sans tirer de conclusion hâtive.", "sections": [{"heading": "Noter le code", "body": "Photographier le code d’arrêt et noter ce qui s’est passé juste avant l’erreur."}, {"heading": "Contexte", "body": "Vérifier si le problème survient après une mise à jour, l’installation d’un pilote ou un changement matériel."}, {"heading": "Contrôles", "body": "Consulter l’historique de fiabilité et les journaux Windows, puis vérifier les pilotes et l’état du stockage."}, {"heading": "Mémoire et matériel", "body": "Un test mémoire ou une vérification matérielle peut être utile selon les indices."}, {"heading": "Conclusion", "body": "Un code d’arrêt est un indice, pas une preuve unique de la pièce défectueuse."}]}];
+
+function loadDB(){
+ try { const saved = JSON.parse(localStorage.getItem(DB_KEY)); return saved ? {...emptyDB,...saved} : structuredClone(emptyDB); }
+ catch(e){ return JSON.parse(JSON.stringify(emptyDB)); }
+}
+function saveDB(){ localStorage.setItem(DB_KEY,JSON.stringify(db)); }
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(v){return Number(v||0).toLocaleString("fr-FR")+" FCFA";}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2400);}
+const config = {
+ clients:{title:"Clients",subtitle:"Répertoire des clients",add:"Nouveau client",singular:"client",fields:[
+  ["name","Nom complet","text",true],["phone","Téléphone","tel",true],["email","E-mail","email"],["address","Adresse / ville","text"],["notes","Notes","textarea"]],cols:[["name","Nom"],["phone","Téléphone"],["email","E-mail"],["address","Adresse"]]},
+ devices:{title:"Appareils",subtitle:"Matériels confiés ou suivis",add:"Ajouter un appareil",singular:"appareil",fields:[
+  ["clientId","Client propriétaire","clientSelect",true],["type","Type d'appareil","select",true,["Ordinateur portable","Ordinateur de bureau","Imprimante","Tablette","Téléphone","Autre"]],["brand","Marque","text"],["model","Modèle","text"],["serial","Numéro de série","text"],["condition","État à la réception","textarea"]],cols:[["type","Type"],["brand","Marque"],["model","Modèle"],["client","Client"],["serial","N° série"]]},
+ interventions:{title:"Interventions",subtitle:"Suivi des réparations et opérations techniques",add:"Nouvelle intervention",singular:"intervention",fields:[
+  ["deviceId","Appareil concerné","deviceSelect",true],["diagnosticId","Diagnostic associé","diagnosticSelect"],["problem","Panne signalée","textarea",true],["work","Travail effectué","textarea"],["status","Statut","select",true,["En attente","En diagnostic","En réparation","En attente de pièce","Terminée","Livrée"]],["cost","Coût (FCFA)","number"],["date","Date de réception","date"]],cols:[["client","Client"],["device","Appareil"],["problem","Panne"],["status","Statut"],["date","Date"]]},
+ diagnostics:{title:"Diagnostics",subtitle:"Fiches de diagnostic technique",add:"Nouveau diagnostic",singular:"diagnostic",fields:[
+  ["deviceId","Appareil concerné","deviceSelect",true],["symptom","Symptôme observé","textarea",true],["checks","Vérifications réalisées","textarea"],["cause","Cause probable","textarea"],["solution","Solution proposée","textarea"],["result","Résultat","select",false,["À vérifier","Panne identifiée","Résolu","Non résolu"]]],cols:[["device","Appareil"],["symptom","Symptôme"],["cause","Cause probable"],["result","Résultat"]]},
+ knowledge:{title:"Base de connaissances",subtitle:"Procédures, astuces et solutions à conserver",add:"Ajouter une fiche",singular:"fiche",fields:[
+  ["title","Titre","text",true],["category","Catégorie","select",true,["Windows","Matériel","Réseau","Sécurité","Logiciels","Maintenance préventive","Autre"]],["problem","Problème / question","textarea"],["solution","Procédure / solution","textarea",true],["commands","Commandes utiles","textarea"]],cols:[["title","Titre"],["category","Catégorie"],["problem","Problème"],["solution","Solution"]]},
+ stock:{title:"Gestion du stock",subtitle:"Pièces, accessoires et consommables",add:"Ajouter un article",singular:"article",fields:[
+  ["name","Désignation","text",true],["category","Catégorie","text"],["quantity","Quantité","number",true],["minimum","Seuil d'alerte","number"],["unitPrice","Prix unitaire (FCFA)","number"],["supplier","Fournisseur","text"]],cols:[["name","Désignation"],["category","Catégorie"],["quantity","Quantité"],["minimum","Seuil"],["unitPrice","Prix unitaire"]]},
+ invoices:{title:"Devis & factures",subtitle:"Estimation et suivi de la facturation",add:"Créer un devis / facture",singular:"document",fields:[
+  ["number","Référence","text",true],["interventionId","Intervention liée","interventionSelect",true],["description","Prestation / article","textarea",true],["amount","Montant (FCFA)","number",true],["kind","Type","select",true,["Devis","Facture"]],["status","État","select",true,["Brouillon","Envoyé","Accepté","Payé","Annulé"]],["date","Date","date"]],cols:[["number","Référence"],["client","Client"],["kind","Type"],["amount","Montant"],["status","État"],["date","Date"]]}
+};
+function statusBadge(s){let c=["Terminée","Livrée","Payé","Résolu","Accepté"].includes(s)?"green":["En attente","En diagnostic","En réparation","En attente de pièce","Envoyé"].includes(s)?"orange":["Annulé","Non résolu"].includes(s)?"red":"";return `<span class="badge ${c}">${esc(s||"—")}</span>`;}
+function page(title,subtitle,html){document.getElementById("pageTitle").textContent=title;document.getElementById("pageSubtitle").textContent=subtitle;document.getElementById("pageContent").innerHTML=html;document.getElementById("headerAdd").classList.toggle("hidden",!config[currentPage]);document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));}
+function render(){
+ if(currentPage==="dashboard") return renderDashboard();
+ if(currentPage==="reports") return renderReports();
+ if(currentPage==="settings") return renderSettings();
+ if(currentPage==="diagnostics") return renderCollection("diagnostics");
+ if(currentPage==="knowledge") return renderKnowledge();
+ if(config[currentPage]) return renderCollection(currentPage);
+}
+function renderDashboard(){
+ const open=db.interventions.filter(x=>!["Terminée","Livrée"].includes(x.status)).length;
+ const revenue=db.invoices.filter(x=>x.status==="Payé").reduce((a,x)=>a+Number(x.amount||0),0);
+ page("Tableau de bord","Vue générale de votre activité.",`
+ <section class="cards">
+  <div class="stat"><div class="label">Clients enregistrés</div><div class="value">${db.clients.length}</div><div class="hint">Répertoire clients</div></div>
+  <div class="stat"><div class="label">Appareils suivis</div><div class="value">${db.devices.length}</div><div class="hint">Matériels enregistrés</div></div>
+  <div class="stat"><div class="label">Interventions en cours</div><div class="value">${open}</div><div class="hint">${db.interventions.length} au total</div></div>
+  <div class="stat"><div class="label">Montant encaissé</div><div class="value" style="font-size:21px">${money(revenue)}</div><div class="hint">Factures marquées payées</div></div>
+ </section>
+ <div class="grid2">
+  <section class="panel"><div class="panel-head"><h3>Accès rapides</h3></div>
+   <div class="quick-grid">
+    ${quick("♙","Nouveau client","Enregistrer un client","clients")}
+    ${quick("▣","Ajouter un appareil","Suivre un matériel","devices")}
+    ${quick("🔧","Intervention","Créer une réparation","interventions")}
+    ${quick("⌕","Diagnostic","Documenter une panne","diagnostics")}
+    ${quick("▤","Connaissances","Consulter les solutions","knowledge")}
+    ${quick("▧","Devis / facture","Créer un document","invoices")}
+   </div>
+  </section>
+  <section class="panel"><div class="panel-head"><h3>À surveiller</h3></div>
+   <p style="color:var(--muted);font-size:12px">Articles sous le seuil minimal :</p>
+   ${db.stock.filter(x=>Number(x.quantity)<=Number(x.minimum||0)).length ? db.stock.filter(x=>Number(x.quantity)<=Number(x.minimum||0)).map(x=>`<p style="font-size:12px">⚠️ ${esc(x.name)} — ${esc(x.quantity)} en stock</p>`).join("") : `<div class="empty">Aucune alerte de stock.</div>`}
+   <div class="note">Pensez à exporter régulièrement une sauvegarde depuis le menu « Sauvegarde ».</div>
+  </section>
+ </div>
+ <section class="panel"><div class="panel-head"><h3>Dernières interventions</h3><button class="btn secondary small" onclick="navigate('interventions')">Tout voir</button></div>
+ ${db.interventions.length?tableHTML("interventions",db.interventions.slice(0,5),false):`<div class="empty">Aucune intervention enregistrée pour le moment.</div>`}
+ </section>`);
+}
+function quick(icon,title,desc,target){return `<button class="quick" onclick="navigate('${target}');${target in config?`setTimeout(()=>openForm('${target}'),80)`:''}"><span class="qico">${icon}</span><strong>${title}</strong><small>${desc}</small></button>`;}
+function renderCollection(key){
+ const c=config[key];const rows=db[key];
+ page(c.title,c.subtitle,`<section class="panel">
+ <div class="panel-head"><h3>${rows.length} ${c.singular}(s)</h3><div class="toolbar"><input class="search" id="tableSearch" placeholder="Rechercher..."><button class="btn" onclick="openForm('${key}')">+ ${c.add}</button></div></div>
+ <div id="tableArea">${rows.length?tableHTML(key,rows,true):`<div class="empty">Aucun élément enregistré. Utilisez « ${c.add} » pour commencer.</div>`}</div>
+ </section>`);
+ const search=document.getElementById("tableSearch");
+ search.addEventListener("input",()=>{const q=search.value.toLowerCase();const filtered=rows.filter(r=>Object.values(r).join(" ").toLowerCase().includes(q));document.getElementById("tableArea").innerHTML=filtered.length?tableHTML(key,filtered,true):`<div class="empty">Aucun résultat.</div>`;});
+}
+
+function renderKnowledge(){
+ const categories=[...new Set(builtInLibrary.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,"fr"));
+ page("Bibliothèque de connaissances","Cours et fiches techniques intégrés, consultables hors connexion.",`
+ <section class="panel">
+  <div class="panel-head"><div><h3>Bibliothèque technique</h3><p style="font-size:12px;color:var(--muted);margin:6px 0 0">${builtInLibrary.length} ressources intégrées · accessibles sans Internet</p></div><span class="badge orange">Bibliothèque intégrée</span></div>
+  <div class="knowledge-tools">
+   <input class="search" id="librarySearch" placeholder="Rechercher un cours, une panne, une commande...">
+   <select class="field" id="libraryCategory"><option value="">Toutes les catégories</option>${categories.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
+   <select class="field" id="libraryLevel"><option value="">Tous les niveaux</option><option>Débutant</option><option>Intermédiaire</option></select>
+  </div>
+  <div id="libraryCount" style="font-size:11px;color:var(--muted);margin:12px 0"></div>
+  <div class="library-grid" id="libraryGrid"></div>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div><h3>Mes propres fiches</h3><p style="font-size:12px;color:var(--muted);margin:6px 0 0">Ajoute tes découvertes, tes procédures et les solutions rencontrées en atelier.</p></div><button class="btn" onclick="openForm('knowledge')">+ Ajouter une fiche</button></div>
+  ${db.knowledge.length?tableHTML("knowledge",db.knowledge,true):`<div class="empty">Tu n'as pas encore créé de fiche personnelle. Tu peux enrichir la bibliothèque avec tes propres cas pratiques.</div>`}
+ </section>
+ <div class="note">Les ressources intégrées sont des supports pédagogiques généraux. Pour une intervention réelle, vérifie toujours les procédures et compatibilités propres au modèle de l'appareil.</div>`);
+ const search=document.getElementById("librarySearch");
+ const category=document.getElementById("libraryCategory");
+ const level=document.getElementById("libraryLevel");
+ function draw(){
+  const q=search.value.trim().toLocaleLowerCase("fr");
+  const filtered=builtInLibrary.filter(x=>(!category.value||x.category===category.value)&&(!level.value||x.level===level.value)&&(!q||[x.title,x.category,x.level,x.summary,...x.sections.flatMap(z=>[z.heading,z.body])].join(" ").toLocaleLowerCase("fr").includes(q)));
+  document.getElementById("libraryCount").textContent=`${filtered.length} ressource(s) affichée(s) sur ${builtInLibrary.length}.`;
+  document.getElementById("libraryGrid").innerHTML=filtered.length?filtered.map(x=>`<article class="library-card">
+   <div class="library-meta"><span class="library-tag">${esc(x.category)}</span><span class="library-tag">${esc(x.level)}</span></div>
+   <h4>${esc(x.title)}</h4><p>${esc(x.summary)}</p>
+   <details><summary>Lire le cours / la fiche</summary>${x.sections.map(z=>`<h5>${esc(z.heading)}</h5><p>${esc(z.body)}</p>`).join("")}</details>
+  </article>`).join(""):`<div class="empty">Aucune ressource ne correspond à ta recherche.</div>`;
+ }
+ search.addEventListener("input",draw);category.addEventListener("change",draw);level.addEventListener("change",draw);draw();
+}
+function displayCell(key,r,k){
+ if(key==="devices"&&k==="client")return db.clients.find(x=>String(x.id)===String(r.clientId))?.name||r.client||"—";
+ if(key==="interventions"&&k==="client")return db.clients.find(x=>String(x.id)===String(db.devices.find(d=>String(d.id)===String(r.deviceId))?.clientId))?.name||r.client||"—";
+ if(key==="interventions"&&k==="device"){const d=db.devices.find(x=>String(x.id)===String(r.deviceId));return d?[d.brand,d.model].filter(Boolean).join(" "):r.device||"—";}
+ if(key==="diagnostics"&&k==="device"){const d=db.devices.find(x=>String(x.id)===String(r.deviceId));return d?[d.brand,d.model].filter(Boolean).join(" "):r.device||"—";}
+ if(key==="invoices"&&k==="client"){const j=db.interventions.find(x=>String(x.id)===String(r.interventionId));const d=db.devices.find(x=>String(x.id)===String(j?.deviceId));return db.clients.find(x=>String(x.id)===String(d?.clientId))?.name||r.client||"—";}
+ return r[k]||"—";
+}
+function tableHTML(key,rows,withActions=true){
+ const c=config[key];return `<div class="table-wrap"><table><thead><tr>${c.cols.map(col=>`<th>${col[1]}</th>`).join("")}${withActions?"<th>Actions</th>":""}</tr></thead><tbody>${rows.map(r=>`<tr>${c.cols.map(col=>`<td>${col[0]==="status"||col[0]==="result"?statusBadge(r[col[0]]):col[0]==="amount"||col[0]==="unitPrice"?money(r[col[0]]):esc(displayCell(key,r,col[0]))}</td>`).join("")}${withActions?`<td><div class="actions"><button class="btn secondary small" onclick="openForm('${key}',${r.id})">Modifier</button><button class="btn danger small" onclick="removeItem('${key}',${r.id})">Supprimer</button>${key==="invoices"?`<button class="btn small" onclick="printInvoice(${r.id})">Imprimer</button>`:""}</div></td>`:""}</tr>`).join("")}</tbody></table></div>`;
+}
+function openForm(key,id=null){
+ activeCollection=key;editing=id;const c=config[key];const item=id?db[key].find(x=>x.id===id):{};
+ document.getElementById("modalTitle").textContent=(id?"Modifier ":"Ajouter ")+c.singular;
+ document.getElementById("formFields").innerHTML=c.fields.map(f=>{
+  const [name,label,type,required,options]=f;let value=item?.[name]??(name==="date"?new Date().toISOString().slice(0,10):"");
+  let input="";
+  if(type==="select")input=`<select name="${name}" ${required?"required":""}><option value="">Choisir...</option>${options.map(o=>`<option ${value===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  else if(type==="clientSelect")input=`<select name="${name}" required><option value="">Choisir un client...</option>${db.clients.map(x=>`<option value="${x.id}" ${String(value)===String(x.id)?"selected":""}>${esc(x.name)} — ${esc(x.phone||"sans téléphone")}</option>`).join("")}</select>`;
+  else if(type==="deviceSelect")input=`<select name="${name}" required><option value="">Choisir un appareil...</option>${db.devices.map(x=>`<option value="${x.id}" ${String(value)===String(x.id)?"selected":""}>${esc(db.clients.find(c=>String(c.id)===String(x.clientId))?.name||x.client||"Client")} — ${esc([x.brand,x.model].filter(Boolean).join(" "))}</option>`).join("")}</select>`;
+  else if(type==="diagnosticSelect")input=`<select name="${name}"><option value="">Aucun diagnostic associé</option>${db.diagnostics.map(x=>`<option value="${x.id}" ${String(value)===String(x.id)?"selected":""}>${esc((x.symptom||"Diagnostic").slice(0,90))}</option>`).join("")}</select>`;
+  else if(type==="interventionSelect")input=`<select name="${name}" required><option value="">Choisir une intervention...</option>${db.interventions.map(x=>{const d=db.devices.find(z=>String(z.id)===String(x.deviceId));const cl=db.clients.find(z=>String(z.id)===String(d?.clientId));return `<option value="${x.id}" ${String(value)===String(x.id)?"selected":""}>${esc(cl?.name||x.client||"Client")} — ${esc([d?.brand,d?.model].filter(Boolean).join(" ")||x.device||"Appareil")} — ${esc(x.problem||"Intervention")}</option>`}).join("")}</select>`;
+  else if(type==="textarea")input=`<textarea name="${name}" ${required?"required":""}>${esc(value)}</textarea>`;
+  else input=`<input name="${name}" type="${type}" value="${esc(value)}" ${required?"required":""} ${type==="number"?'min="0"':''}>`;
+  return `<div class="form-group ${type==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>${input}</div>`;
+ }).join("");
+ document.getElementById("modal").classList.add("show");
+}
+function closeForm(){document.getElementById("modal").classList.remove("show");document.getElementById("dataForm").reset();editing=null;activeCollection=null;}
+function removeItem(key,id){if(key==="clients"&&db.devices.some(x=>String(x.clientId)===String(id))){alert("Ce client possède des appareils enregistrés. Supprime ou réattribue d'abord ses appareils et historiques.");return;}if(key==="devices"&&(db.interventions.some(x=>String(x.deviceId)===String(id))||db.diagnostics.some(x=>String(x.deviceId)===String(id)))){alert("Cet appareil est lié à un diagnostic ou une intervention. Conserve-le pour préserver l'historique.");return;}if(!confirm("Confirmer la suppression de cet élément ?"))return;db[key]=db[key].filter(x=>x.id!==id);saveDB();render();toast("Élément supprimé.");}
+document.getElementById("dataForm").addEventListener("submit",e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());
+ if(activeCollection==="devices"){const cl=db.clients.find(x=>String(x.id)===String(data.clientId));data.client=cl?.name||"";}
+ if(activeCollection==="diagnostics"){const d=db.devices.find(x=>String(x.id)===String(data.deviceId));data.device=d?[d.brand,d.model].filter(Boolean).join(" "):"";}
+ if(activeCollection==="interventions"){const d=db.devices.find(x=>String(x.id)===String(data.deviceId));const cl=db.clients.find(x=>String(x.id)===String(d?.clientId));data.clientId=cl?.id||"";data.client=cl?.name||"";data.phone=cl?.phone||"";data.device=d?[d.brand,d.model].filter(Boolean).join(" "):"";data.brandmodel=data.device;const dg=db.diagnostics.find(x=>String(x.id)===String(data.diagnosticId));if(dg){data.diagnosis=[dg.cause,dg.solution].filter(Boolean).join(" — ");}}
+ if(activeCollection==="invoices"){const j=db.interventions.find(x=>String(x.id)===String(data.interventionId));const d=db.devices.find(x=>String(x.id)===String(j?.deviceId));const cl=db.clients.find(x=>String(x.id)===String(d?.clientId));data.client=cl?.name||"";if(!data.description)data.description=j?.problem||j?.work||"Prestation de maintenance";}
+ if(activeCollection==="stock"||activeCollection==="invoices"||activeCollection==="interventions")for(const k of ["quantity","minimum","unitPrice","amount","cost"])if(data[k]!==undefined)data[k]=Number(data[k]||0);
+ if(editing){const i=db[activeCollection].findIndex(x=>x.id===editing);if(i>=0)db[activeCollection][i]={...db[activeCollection][i],...data};}
+ else db[activeCollection].unshift({id:Date.now(),createdAt:new Date().toISOString(),...data});
+ saveDB();closeForm();render();toast("Enregistrement effectué.");
+});
+document.getElementById("modalClose").onclick=closeForm;
+document.getElementById("cancelForm").onclick=closeForm;
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeForm();});
+function navigate(p){currentPage=p;render();}
+document.getElementById("navigation").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)navigate(b.dataset.page);});
+document.getElementById("headerAdd").onclick=()=>{if(config[currentPage])openForm(currentPage);};
+function renderReports(){
+ const completed=db.interventions.filter(x=>["Terminée","Livrée"].includes(x.status)).length;
+ const pending=db.interventions.length-completed;
+ const total=db.invoices.reduce((a,x)=>a+Number(x.amount||0),0);
+ const paid=db.invoices.filter(x=>x.status==="Payé").reduce((a,x)=>a+Number(x.amount||0),0);
+ page("Rapports et statistiques","Indicateurs de votre activité.",`
+ <div class="report-grid">
+  <div class="report-box">Total interventions<strong>${db.interventions.length}</strong></div>
+  <div class="report-box">Terminées / livrées<strong>${completed}</strong></div>
+  <div class="report-box">En cours<strong>${pending}</strong></div>
+  <div class="report-box">Clients<strong>${db.clients.length}</strong></div>
+  <div class="report-box">Total devis et factures<strong>${money(total)}</strong></div>
+  <div class="report-box">Montant payé<strong>${money(paid)}</strong></div>
+ </div>
+ <section class="panel" style="margin-top:16px"><div class="panel-head"><h3>État des interventions</h3><button class="btn secondary small" onclick="window.print()">Imprimer le rapport</button></div>
+ ${db.interventions.length?tableHTML("interventions",db.interventions,false):`<div class="empty">Aucune donnée disponible.</div>`}</section>`);
+}
+function renderSettings(){
+ page("Sauvegarde et paramètres","Protégez vos données et transférez-les si nécessaire.",`
+ <section class="panel"><h3>Sauvegarder les données</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Téléchargez une copie de vos clients, appareils, interventions, diagnostics, fiches techniques, stocks et factures. Conservez ce fichier dans un endroit sûr.</p><button class="btn" onclick="exportData()">Télécharger une sauvegarde</button></section>
+ <section class="panel"><h3>Restaurer une sauvegarde</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Sélectionnez un fichier JSON précédemment exporté depuis Atelier MI. La restauration remplacera les données actuellement présentes dans cette application.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn secondary" style="margin-top:12px" onclick="importData()">Restaurer la sauvegarde</button></section>
+ <section class="panel"><h3>Informations</h3><p style="font-size:12px;color:var(--muted);line-height:1.8">Atelier MI · Version 1.0<br>Application locale, conçue pour fonctionner hors connexion.<br>Les données restent dans le stockage du navigateur sur cet appareil. Exportez régulièrement une sauvegarde.</p></section>
+ <section class="panel"><h3>Réinitialisation</h3><p style="font-size:12px;color:var(--muted)">Supprime définitivement les données locales de cette application.</p><button class="btn danger" onclick="resetData()">Effacer toutes les données</button></section>`);
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sauvegarde-atelier-mi.json";a.click();URL.revokeObjectURL(url);toast("Sauvegarde téléchargée.");
+}
+function importData(){
+ const f=document.getElementById("importFile").files[0];if(!f){alert("Choisissez d'abord un fichier de sauvegarde.");return;}
+ const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data!=="object")throw Error();db={...emptyDB,...data};saveDB();render();toast("Sauvegarde restaurée.");}catch(e){alert("Fichier invalide ou incompatible.");}};reader.readAsText(f);
+}
+function resetData(){if(!confirm("Attention : toutes les données seront supprimées. Continuer ?"))return;db=JSON.parse(JSON.stringify(emptyDB));saveDB();render();toast("Données effacées.");}
+function printInvoice(id){
+ const x=db.invoices.find(i=>i.id===id);if(!x)return;
+ const w=window.open("","_blank");if(!w){alert("Autorisez les fenêtres contextuelles pour imprimer.");return;}
+ w.document.write(`<html><head><title>${esc(x.kind)} ${esc(x.number)}</title><style>body{font-family:Arial;padding:35px;color:#172033}h1{color:#167eb5}hr{margin:25px 0}p{line-height:1.7}.total{font-size:22px;font-weight:bold;margin-top:30px}</style></head><body><h1>ATELIER MI</h1><p>Maintenance informatique</p><hr><h2>${esc(x.kind)} : ${esc(x.number)}</h2><p><b>Client :</b> ${esc(x.client)}<br><b>Date :</b> ${esc(x.date||"")}</p><hr><h3>Description</h3><p>${esc(x.description)}</p><p class="total">Montant : ${money(x.amount)}</p><p>Statut : ${esc(x.status)}</p><hr><p>Merci pour votre confiance.</p><script>window.print();<\/script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Atelier MI : installation hors ligne indisponible", err);
+    });
+  });
+}
+</script>
+
+</body></html>`);w.document.close();
+}
+render();
+</script>
+</body>
+</html>

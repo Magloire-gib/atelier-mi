@@ -1,0 +1,25 @@
+ATELIER MI — VERSION INSTALLABLE (PWA)
+
+Contenu :
+- index.html : application Atelier MI
+- manifest.webmanifest : identité et paramètres d'installation
+- sw.js : mise en cache pour l'utilisation hors connexion
+- icons/ : icônes de l'application
+
+MISE EN LIGNE OBLIGATOIRE POUR L'INSTALLATION
+Pour installer Atelier MI sur Android, publiez tout le contenu de ce dossier sur un hébergement HTTPS.
+Ne téléversez pas seulement index.html : conservez les sous-dossiers et fichiers.
+
+Après publication :
+1. Ouvrir l'adresse HTTPS dans Chrome sur Android.
+2. Attendre le premier chargement complet.
+3. Ouvrir le menu ⋮ de Chrome.
+4. Choisir « Installer l'application » ou « Ajouter à l'écran d'accueil » selon le téléphone.
+5. Ouvrir Atelier MI depuis la nouvelle icône. Après le premier chargement, l'application pourra fonctionner hors connexion.
+
+IMPORTANT — DONNÉES
+Les données restent enregistrées localement dans le navigateur de chaque téléphone.
+Elles ne se synchronisent pas automatiquement entre plusieurs téléphones.
+Utiliser la fonction de sauvegarde/exportation dans Atelier MI pour transférer les données.
+
+Cette version conserve le fonctionnement et les données locales de la version HTML existante.
