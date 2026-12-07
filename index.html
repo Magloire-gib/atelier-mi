@@ -408,12 +408,18 @@ try {
  if(area) area.innerHTML = `<section class="panel"><h3>Impossible d’afficher le tableau de bord</h3><p style="color:var(--muted);font-size:13px;line-height:1.6">Les données locales semblent contenir un ancien format. Recharge la page. Si le problème persiste, ouvre Paramètres / Sauvegarde ou contacte le support avec cette capture.</p><button class="btn" onclick="localStorage.removeItem(DB_KEY);location.reload()">Réinitialiser les données locales</button><p style="font-size:11px;color:var(--muted)">Attention : cette action efface uniquement les données enregistrées sur ce navigateur.</p></section>`;
 }
 </script>
-  <script type="module">
+  
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-    
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+
 const firebaseConfig = {
   apiKey: "AIzaSyDXI6wkxJHR0V5A_PqfCbUSpKgrLtq3d_s",
   authDomain: "atelier-mi.firebaseapp.com",
@@ -423,10 +429,97 @@ const firebaseConfig = {
   appId: "1:665903979774:web:dc932b321af6c59046d9af",
   measurementId: "G-Y8FYVWKYN0"
 };
-    window.firebaseApp = initializeApp(firebaseConfig);
-window.firebaseAuth = getAuth(window.firebaseApp);
-window.firebaseDB = getFirestore(window.firebaseApp);
-  </script>
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const firestore = getFirestore(app);
+
+window.firebaseApp = app;
+window.firebaseAuth = auth;
+window.firebaseDB = firestore;
+
+const modal = document.getElementById("authModal");
+const form = document.getElementById("authForm");
+const emailInput = document.getElementById("authEmail");
+const passwordInput = document.getElementById("authPassword");
+const message = document.getElementById("authMessage");
+const authButton = document.getElementById("authButton");
+const authStatus = document.getElementById("authStatus");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+authButton.onclick = async () => {
+  if (auth.currentUser) {
+    await signOut(auth);
+  } else {
+    modal.classList.add("show");
+  }
+};
+
+document.getElementById("authClose").onclick = () => {
+  modal.classList.remove("show");
+};
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showMessage("Connexion en cours...");
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+    modal.classList.remove("show");
+    form.reset();
+    showMessage("");
+  } catch (error) {
+    showMessage("Connexion impossible. Vérifie ton e-mail et ton mot de passe.");
+    console.error(error);
+  }
+});
+
+document.getElementById("authRegister").onclick = async () => {
+  showMessage("Création du compte en cours...");
+
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+    modal.classList.remove("show");
+    form.reset();
+    showMessage("");
+  } catch (error) {
+    if (error.code === "auth/email-already-in-use") {
+      showMessage("Cette adresse e-mail possède déjà un compte.");
+    } else if (error.code === "auth/weak-password") {
+      showMessage("Le mot de passe doit contenir au moins 6 caractères.");
+    } else if (error.code === "auth/invalid-email") {
+      showMessage("L'adresse e-mail n'est pas valide.");
+    } else {
+      showMessage("Impossible de créer le compte. Vérifie ta connexion Internet.");
+    }
+    console.error(error);
+  }
+};
+
+onAuthStateChanged(auth, (user) => {
+  window.currentUser = user;
+
+  if (user) {
+    authStatus.textContent = "● Connecté";
+    authButton.textContent = "Déconnexion";
+  } else {
+    authStatus.textContent = "● Mode hors connexion";
+    authButton.textContent = "Connexion";
+  }
+});
+</script>
+  
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
