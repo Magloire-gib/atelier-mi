@@ -351,6 +351,16 @@ document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="
 function navigate(p){currentPage=p;render();}
 document.getElementById("navigation").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)navigate(b.dataset.page);});
 document.getElementById("headerAdd").onclick=()=>{if(config[currentPage])openForm(currentPage);};
+
+const authModal = document.getElementById("authModal");
+
+document.getElementById("authButton").onclick = () => {
+  authModal.classList.add("show");
+};
+
+document.getElementById("authClose").onclick = () => {
+  authModal.classList.remove("show");
+};
 function renderReports(){
  const completed=db.interventions.filter(x=>["Terminée","Livrée"].includes(x.status)).length;
  const pending=db.interventions.length-completed;
@@ -426,5 +436,35 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
+  <!-- FENÊTRE DE CONNEXION ATELIER MI -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Connexion à Atelier MI</h3>
+      <button class="btn secondary small" id="authClose" type="button">Fermer ✕</button>
+    </div>
+
+    <form id="authForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="authEmail">Adresse e-mail</label>
+          <input id="authEmail" type="email" required placeholder="exemple@email.com">
+        </div>
+
+        <div class="field">
+          <label for="authPassword">Mot de passe</label>
+          <input id="authPassword" type="password" required minlength="6" placeholder="Au moins 6 caractères">
+        </div>
+      </div>
+
+      <p id="authMessage"></p>
+
+      <div class="form-actions">
+        <button class="btn secondary" type="button" id="authRegister">Créer un compte</button>
+        <button class="btn" type="submit">Se connecter</button>
+      </div>
+    </form>
+  </div>
+</div>
 </body>
 </html>
