@@ -15,8 +15,8 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;height:100vh;height:100dvh;overflow:hidden}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{height:100vh;height:100dvh;min-height:0;display:flex}
-.sidebar{width:250px;background:#101010;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x}
+.app{height:100vh;height:100dvh;min-height:0;display:none}
+.sidebar{width:250px;background:#101010;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .brand{padding:5px 10px 24px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .brand h1{font-size:23px;letter-spacing:1px;margin:0}.brand h1 span{color:var(--blue)}
 .brand p{color:var(--muted);font-size:11px;margin:6px 0 0}
@@ -95,7 +95,7 @@ td{color:#d7e4f3}tr:last-child td{border-bottom:0}
 .mobile-menu{display:none}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
 @media(max-width:700px){
- .sidebar{width:82px;height:100vh;height:100dvh;inset:0 auto 0 0;padding:12px 6px;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x;background:#101010;border-right:1px solid var(--line);border-top:0}
+ .sidebar{width:82px;height:100vh;height:100dvh;inset:0 auto 0 0;padding:12px 6px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:#101010;border-right:1px solid var(--line);border-top:0}
  .brand{padding:5px 2px 14px;margin-bottom:10px;text-align:center}
  .brand h1{font-size:12px;letter-spacing:0}
  .brand h1 span{color:var(--blue)}
@@ -119,6 +119,113 @@ td{color:#d7e4f3}tr:last-child td{border-bottom:0}
  .main{margin:0;width:100%;padding:0}.panel,.stat{background:white;color:black;border:1px solid #ccc;break-inside:avoid}
  th,td{color:black;border-color:#ccc}th{background:#eee}
 }
+
+/* ÉCRAN DE VÉRIFICATION DE SESSION */
+#authLoading{
+ position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:13px;background:#090909;color:#f5f5f5;
+}
+#authLoading .auth-loading-mark{
+ width:54px;height:54px;display:grid;place-items:center;border-radius:15px;
+ background:#ff941a;color:#171717;font-size:23px;font-weight:900;
+}
+#authLoading strong{letter-spacing:1.5px;font-size:16px}
+#authLoading span{font-size:12px;color:#aaa}
+.auth-loading-track{width:150px;height:3px;border-radius:9px;background:#333;overflow:hidden;margin-top:5px}
+.auth-loading-track i{display:block;width:45%;height:100%;background:#ff941a;animation:atelierLoading 1.1s ease-in-out infinite alternate}
+@keyframes atelierLoading{from{transform:translateX(-10%)}to{transform:translateX(135%)}}
+
+/* ÉCRAN D'AUTHENTIFICATION */
+.app{display:none}
+.auth-screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 15% 10%,#38200b 0,transparent 35%),radial-gradient(circle at 90% 90%,#25170b 0,transparent 32%),#090909}
+.auth-card{width:min(470px,100%);background:#171717;border:1px solid #39312a;border-radius:22px;overflow:hidden;box-shadow:0 24px 80px #0009}
+.auth-hero{padding:27px 28px 24px;background:linear-gradient(135deg,#251606,#111);border-bottom:1px solid #3a2a1b}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.auth-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:#ff941a;color:#171717;font-size:22px;font-weight:900}
+.auth-brand strong{display:block;letter-spacing:1.3px;font-size:17px}.auth-brand small{display:block;color:#aaa;font-size:9px;letter-spacing:1px;margin-top:4px}
+.auth-hero h1{font-size:25px;margin:0 0 8px}.auth-hero p{font-size:12px;line-height:1.6;color:#bbb;margin:0}
+.auth-content{padding:25px 28px 28px}
+.auth-content h2{font-size:19px;margin:0 0 7px}.auth-description{font-size:12px;line-height:1.5;color:#aaa;margin:0 0 20px}
+.auth-actions{display:grid;gap:10px}
+.auth-choice{display:flex;align-items:center;gap:13px;text-align:left;padding:15px;border:1px solid #393939;background:#202020;color:#fff;border-radius:12px;width:100%}
+.auth-choice:hover{border-color:#ff941a;background:#2a2118}
+.auth-choice-icon{width:39px;height:39px;display:grid;place-items:center;background:#3b260f;color:#ffad33;border-radius:10px;font-size:18px;flex:none}
+.auth-choice strong{display:block;font-size:13px}.auth-choice small{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.auth-form{display:grid;gap:12px}
+.auth-form .form-group{gap:6px}.auth-form label{font-size:11px;color:#d1d1d1}
+.auth-form input{width:100%;padding:12px;border:1px solid #3c3c3c;border-radius:9px;background:#101010;color:#fff;outline:none;font-size:13px}
+.auth-form input:focus{border-color:#ff941a}
+.auth-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.auth-form .full{grid-column:1/-1}
+.auth-message{font-size:12px;line-height:1.5;color:#ffbd70;min-height:16px;margin:0}
+.auth-back{border:0;background:none;color:#ffad33;font-size:12px;padding:8px 0;text-align:center}
+.auth-switch{font-size:11px;color:#aaa;text-align:center;margin:4px 0 0}
+.auth-switch button{border:0;background:none;color:#ffad33;font-weight:700;padding:3px}
+.auth-foot{text-align:center;color:#777;font-size:10px;margin-top:20px}
+@media(max-width:520px){.auth-screen{padding:12px}.auth-hero{padding:22px 20px}.auth-content{padding:21px 20px}.auth-form-grid{grid-template-columns:1fr}.auth-form .full{grid-column:auto}.auth-hero h1{font-size:22px}}
+
+
+/* L'écran de connexion ne s'affiche qu'après la vérification Firebase */
+.auth-screen{display:none}
+
+/* CORRECTION DU DÉFILEMENT DE L'AUTHENTIFICATION SUR MOBILE */
+.auth-screen{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ height:100vh;
+ height:100dvh;
+ min-height:0;
+ overflow-y:auto;
+ overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-y:contain;
+ align-items:flex-start;
+ justify-content:center;
+ padding:16px;
+}
+.auth-card{margin:auto;flex:0 0 auto}
+@media(max-width:520px){
+ .auth-screen{padding:10px;align-items:flex-start}
+ .auth-card{margin:0 auto}
+ .auth-hero{padding:19px 18px}
+ .auth-brand{margin-bottom:16px}
+ .auth-content{padding:18px}
+ .auth-description{margin-bottom:14px}
+ .auth-form{gap:10px}
+ .auth-form-grid{gap:9px}
+ .auth-form input{padding:11px}
+}
+
+
+.password-field{position:relative;width:100%}
+.password-field input{width:100%;padding-right:48px!important}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted,#888);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.password-toggle:hover{background:rgba(128,128,128,.12)}
+.password-confirm-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:18px}
+.password-confirm-card{width:min(100%,420px);background:var(--panel,#1c2430);color:var(--text,#fff);border:1px solid var(--border,rgba(255,255,255,.12));border-radius:16px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.password-confirm-card h3{margin:0 0 8px;font-size:18px}
+.password-confirm-card p{margin:0 0 16px;color:var(--muted,#999);font-size:13px;line-height:1.5}
+.password-confirm-card input{width:100%;box-sizing:border-box;padding:13px 48px 13px 12px;border:1px solid var(--border,rgba(255,255,255,.2));border-radius:10px;background:var(--input,rgba(255,255,255,.06));color:inherit;font:inherit}
+.password-confirm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.password-confirm-actions button{min-height:40px;padding:0 15px;border-radius:9px;border:1px solid var(--border,rgba(255,255,255,.15));cursor:pointer}
+.password-confirm-cancel{background:transparent;color:inherit}
+.password-confirm-submit{background:var(--primary,#d97706);color:#fff;border-color:transparent}
+
+
+.profile-photo-edit,.profile-photo-display{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.profile-avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;background:var(--surface-2,#eee);border:2px solid var(--border,#ddd);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted);font-size:40px;padding:0}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-avatar-clickable{cursor:zoom-in;transition:transform .15s ease}
+.profile-avatar-clickable:hover{transform:scale(1.04)}
+.profile-photo-actions{display:grid;gap:9px;justify-items:start}
+.profile-photo-actions .btn{margin:0}
+.profile-photo-help{font-size:12px;color:var(--muted)}
+.profile-photo-lightbox{position:fixed;inset:0;z-index:11000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:22px;cursor:zoom-out}
+.profile-photo-lightbox img{max-width:min(92vw,720px);max-height:85vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.profile-photo-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:520px){.profile-avatar{width:92px;height:92px}}
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -130,6 +237,66 @@ td{color:#d7e4f3}tr:last-child td{border-bottom:0}
 
 </head>
 <body>
+
+<div id="authLoading" role="status" aria-live="polite">
+  <div class="auth-loading-mark">MI</div>
+  <strong>ATELIER MI</strong>
+  <span>Vérification de votre session...</span>
+  <div class="auth-loading-track"><i></i></div>
+</div>
+
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-hero">
+      <div class="auth-brand"><div class="auth-mark">MI</div><div><strong>ATELIER MI</strong><small>GESTION DE MAINTENANCE INFORMATIQUE</small></div></div>
+      <h1>Bienvenue dans ton atelier.</h1>
+      <p>Un espace professionnel pour organiser tes clients, tes appareils, tes diagnostics et tes interventions.</p>
+    </div>
+    <div class="auth-content">
+      <div id="authWelcome">
+        <h2>Accéder à mon espace</h2>
+        <p class="auth-description">Choisis le parcours qui te correspond.</p>
+        <div class="auth-actions">
+          <button class="auth-choice" type="button" id="showRegister"><span class="auth-choice-icon">✦</span><span><strong>Créer un compte</strong><small>Tu découvres Atelier MI ? Inscris-toi gratuitement.</small></span></button>
+          <button class="auth-choice" type="button" id="showLogin"><span class="auth-choice-icon">↗</span><span><strong>Se connecter</strong><small>Tu as déjà un compte ? Retrouve ton espace.</small></span></button>
+        </div>
+      </div>
+      <div id="registerView" class="hidden">
+        <h2>Créer mon compte</h2>
+        <p class="auth-description">Quelques informations pour personnaliser ton espace professionnel.</p>
+        <form id="registerForm" class="auth-form">
+          <div class="auth-form-grid">
+            <div class="form-group"><label for="regLastName">Nom *</label><input id="regLastName" autocomplete="family-name" required maxlength="80" placeholder="Ton nom"></div>
+            <div class="form-group"><label for="regFirstName">Prénom(s) *</label><input id="regFirstName" autocomplete="given-name" required maxlength="100" placeholder="Tes prénoms"></div>
+            <div class="form-group full"><label for="regEmail">Adresse e-mail *</label><input id="regEmail" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+            <div class="form-group"><label for="regPassword">Mot de passe *</label><div class="password-field"><input id="regPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="6 caractères minimum"><button class="password-toggle" type="button" data-toggle-password="regPassword" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button></div></div>
+            <div class="form-group"><label for="regConfirm">Confirmer le mot de passe *</label><div class="password-field"><input id="regConfirm" type="password" autocomplete="new-password" minlength="6" required placeholder="Répète le mot de passe"><button class="password-toggle" type="button" data-toggle-password="regConfirm" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button></div></div>
+            <div class="form-group full"><label for="regCompany">Nom de l'entreprise ou de l'atelier <span style="color:#888">(facultatif)</span></label><input id="regCompany" autocomplete="organization" maxlength="120" placeholder="Ex. : Magloire MI"></div>
+            <div class="form-group full"><label for="regPhone">Téléphone <span style="color:#888">(facultatif)</span></label><input id="regPhone" type="tel" autocomplete="tel" maxlength="30" placeholder="Ton numéro de téléphone"></div>
+          </div>
+          <p class="auth-message" id="registerMessage" aria-live="polite"></p>
+          <button class="btn" id="registerSubmit" type="submit">Créer mon compte</button>
+        </form>
+        <p class="auth-switch">Tu as déjà un compte ? <button type="button" id="registerToLogin">Se connecter</button></p>
+        <button class="auth-back" type="button" id="registerBack">← Retour</button>
+      </div>
+      <div id="loginView" class="hidden">
+        <h2>Heureux de te revoir !</h2>
+        <p class="auth-description">Connecte-toi pour retrouver ton espace Atelier MI.</p>
+        <form id="loginForm" class="auth-form">
+          <div class="form-group"><label for="loginEmail">Adresse e-mail *</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="exemple@email.com"></div>
+          <div class="form-group"><label for="loginPassword">Mot de passe *</label><div class="password-field"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Ton mot de passe"><button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button></div></div>
+          <button class="auth-back" id="forgotPasswordButton" type="button" style="justify-self:start;padding:0;color:#ffad33">Mot de passe oublié ?</button>
+          <p class="auth-message" id="loginMessage" aria-live="polite"></p>
+          <button class="btn" id="loginSubmit" type="submit">Se connecter</button>
+        </form>
+        <p class="auth-switch">Tu n'as pas encore de compte ? <button type="button" id="loginToRegister">Créer un compte</button></p>
+        <button class="auth-back" type="button" id="loginBack">← Retour</button>
+      </div>
+      <div class="auth-foot">Atelier MI · Ton atelier, mieux organisé.</div>
+    </div>
+  </div>
+</section>
 <div class="app">
 <aside class="sidebar">
   <div class="brand"><h1>ATELIER <span>MI</span></h1><p>Maintenance informatique</p></div>
@@ -144,15 +311,16 @@ td{color:#d7e4f3}tr:last-child td{border-bottom:0}
     <button data-page="stock" title="Stock"><span class="ico">▦</span>Stock</button>
     <button data-page="invoices"><span class="ico">▧</span>Devis & factures</button>
     <button data-page="reports" title="Rapports"><span class="ico">▥</span>Rapports</button>
-    <button data-page="settings" title="Paramètres"><span class="ico">⚙</span>Sauvegarde</button>
+    <button data-page="account" title="Mon compte"><span class="ico">👤</span>Mon compte</button>
+    <button data-page="backup" title="Sauvegarde"><span class="ico">💾</span>Sauvegarde</button>
+    <button data-page="settings" title="Paramètres"><span class="ico">⚙</span>Paramètres</button>
   </nav>
   <div class="sidebar-bottom">Atelier MI · Version 1.0<br>Vos interventions, organisées.</div>
 </aside>
-
 <main class="main">
   <header class="topbar">
     <div><h2 id="pageTitle">Tableau de bord</h2><p id="pageSubtitle">Vue générale de votre activité.</p></div>
-    <div class="top-actions"><span class="user-chip">● Mode hors connexion</span><button class="btn" id="headerAdd">+ Ajouter</button></div>
+    <div class="top-actions"><span class="user-chip" id="authStatus">● Mode hors connexion</span><button class="btn secondary" id="authButton" type="button">Connexion</button><button class="btn hidden" id="headerAdd">+ Ajouter</button></div>
   </header>
   <div id="pageContent"></div>
   <div class="footer">© 2026 Atelier MI — Outil de gestion de maintenance informatique</div>
@@ -168,14 +336,19 @@ td{color:#d7e4f3}tr:last-child td{border-bottom:0}
 <div class="toast" id="toast"></div>
 
 <script>
-const DB_KEY = "atelierMI_full_v1";
-const emptyDB = {clients:[],devices:[],interventions:[],diagnostics:[],knowledge:[],stock:[],invoices:[]};
+let currentUser = null;
+window.setAtelierCurrentUser = function(user){ currentUser = user; };
+let DB_KEY = "atelierMI_full_v1";
+const emptyDB = {clients:[],devices:[],interventions:[],diagnostics:[],knowledge:[],stock:[],invoices:[],auditLog:[]};
 let db = loadDB();
 let currentPage = "dashboard";
 let editing = null;
 let activeCollection = null;
 const builtInLibrary = [{"id": "c01", "title": "Méthode générale de diagnostic", "category": "Méthode de dépannage", "level": "Débutant", "summary": "Adopter une méthode avant de remplacer des pièces.", "sections": [{"heading": "1. Recueillir les informations", "body": "Demander ce qui se passe, depuis quand, dans quelles circonstances et si un changement récent a eu lieu."}, {"heading": "2. Observer", "body": "Noter les voyants, bruits, messages d’erreur, températures et comportements inhabituels."}, {"heading": "3. Vérifier les éléments simples", "body": "Contrôler alimentation, câbles, prises, périphériques et paramètres évidents."}, {"heading": "4. Isoler la cause", "body": "Tester une hypothèse à la fois. Éviter de modifier plusieurs éléments simultanément."}, {"heading": "5. Corriger et valider", "body": "Appliquer la correction, redémarrer si nécessaire et refaire un test complet."}, {"heading": "6. Documenter", "body": "Noter la panne, les vérifications, la cause retenue et la solution."}]}, {"id": "c02", "title": "Sécurité avant intervention", "category": "Fiche technique", "level": "Débutant", "summary": "Protéger la personne et le matériel pendant une intervention.", "sections": [{"heading": "Avant d’ouvrir", "body": "Éteindre l’appareil, débrancher le chargeur et les périphériques. Pour un ordinateur de bureau, couper l’alimentation et débrancher le câble secteur."}, {"heading": "Électricité statique", "body": "Travailler sur une surface propre et non conductrice. Se décharger de l’électricité statique avant de toucher les composants et utiliser un bracelet antistatique correctement relié."}, {"heading": "Précautions", "body": "Ne jamais ouvrir un bloc d’alimentation. Ne pas intervenir sur une batterie gonflée ou endommagée. Ne jamais forcer un connecteur."}, {"heading": "Organisation", "body": "Photographier les branchements si utile, ranger les vis et manipuler les composants par les bords."}]}, {"id": "c03", "title": "Les composants d’un ordinateur", "category": "Cours essentiel", "level": "Débutant", "summary": "Comprendre le rôle des principaux composants.", "sections": [{"heading": "Carte mère", "body": "Relie les composants et permet leur communication."}, {"heading": "Processeur (CPU)", "body": "Exécute les instructions et effectue les calculs."}, {"heading": "Mémoire vive (RAM)", "body": "Stocke temporairement les données utilisées par les programmes. Elle se vide lorsque l’ordinateur est éteint."}, {"heading": "Stockage", "body": "Le HDD ou le SSD conserve Windows, les logiciels et les fichiers même lorsque l’appareil est éteint."}, {"heading": "Alimentation et batterie", "body": "Fournissent l’énergie nécessaire au fonctionnement."}, {"heading": "Refroidissement", "body": "Dissipe la chaleur produite par le processeur et les autres composants."}]}, {"id": "c04", "title": "Comprendre la mémoire RAM", "category": "Cours matériel", "level": "Débutant", "summary": "Identifier le rôle de la RAM et les symptômes possibles d’un problème.", "sections": [{"heading": "Rôle", "body": "La RAM est une mémoire temporaire utilisée par le système et les applications en cours d’exécution."}, {"heading": "Manque de RAM", "body": "Peut provoquer des ralentissements lorsque plusieurs applications sont ouvertes. Ce symptôme ne prouve pas à lui seul que la RAM est défectueuse."}, {"heading": "Panne possible", "body": "Des erreurs mémoire, des redémarrages ou des écrans bleus peuvent avoir plusieurs causes, dont une RAM instable."}, {"heading": "Vérifications", "body": "Consulter la quantité détectée dans Windows, vérifier la compatibilité avant tout remplacement et utiliser un outil de test mémoire adapté."}, {"heading": "Précaution", "body": "Éteindre et débrancher l’ordinateur avant de retirer ou remettre une barrette."}]}, {"id": "c05", "title": "HDD et SSD : différences", "category": "Cours matériel", "level": "Débutant", "summary": "Distinguer les deux grandes familles de stockage.", "sections": [{"heading": "HDD", "body": "Stockage magnétique avec pièces mécaniques. Généralement moins rapide et sensible aux chocs lorsqu’il fonctionne."}, {"heading": "SSD", "body": "Stockage électronique sans pièces mécaniques. En général plus rapide et plus résistant aux vibrations."}, {"heading": "Symptômes", "body": "Un démarrage lent peut venir du stockage, mais aussi de Windows, des programmes au démarrage ou d’un manque de mémoire."}, {"heading": "Diagnostic", "body": "Vérifier l’état de santé avec un outil fiable, écouter les bruits anormaux d’un HDD et sauvegarder les données dès qu’une défaillance est suspectée."}, {"heading": "Important", "body": "Ne pas lancer de réparations lourdes sur un disque qui montre des signes de panne avant d’avoir sécurisé les données."}]}, {"id": "c06", "title": "BIOS et UEFI", "category": "Cours système", "level": "Intermédiaire", "summary": "Comprendre le micrologiciel qui initialise le matériel.", "sections": [{"heading": "Fonction", "body": "Le BIOS/UEFI initialise les composants essentiels et prépare le démarrage du système."}, {"heading": "Accès", "body": "La touche varie selon le fabricant : souvent F2, F10, F12, Échap ou Suppr. Consulter la documentation du modèle."}, {"heading": "Ordre de démarrage", "body": "Permet de choisir le périphérique de démarrage, par exemple le SSD ou une clé USB."}, {"heading": "Réglages sensibles", "body": "Ne pas modifier au hasard Secure Boot, le mode SATA, TPM ou les paramètres de démarrage."}, {"heading": "Diagnostic", "body": "Si le disque n’est pas détecté dans l’UEFI, vérifier le disque et sa connexion avant d’accuser Windows."}]}, {"id": "c07", "title": "Windows ne démarre pas", "category": "Procédure de dépannage", "level": "Intermédiaire", "summary": "Procéder par étapes lorsqu’un PC reste bloqué au démarrage.", "sections": [{"heading": "Observer le symptôme", "body": "Distinguer absence totale d’alimentation, écran noir, logo bloqué, boucle de redémarrage et message d’erreur."}, {"heading": "Vérifier les périphériques", "body": "Débrancher les périphériques USB non indispensables puis réessayer."}, {"heading": "Accéder à l’environnement de récupération", "body": "Utiliser les options de récupération Windows lorsque disponibles."}, {"heading": "Réparation", "body": "Essayer d’abord les options de réparation du démarrage et la restauration système si un point existe."}, {"heading": "Données", "body": "Avant une réinstallation ou une opération destructive, vérifier la sauvegarde des fichiers du client."}]}, {"id": "c08", "title": "Vérifier et réparer des fichiers Windows", "category": "Commandes Windows", "level": "Intermédiaire", "summary": "Utiliser SFC et DISM avec discernement.", "sections": [{"heading": "Vérification SFC", "body": "Ouvrir le terminal ou l’invite de commandes en administrateur puis exécuter : sfc /scannow"}, {"heading": "Rôle", "body": "SFC vérifie les fichiers système protégés et tente de réparer les fichiers endommagés."}, {"heading": "DISM", "body": "Sur Windows 10/11, la commande DISM /Online /Cleanup-Image /RestoreHealth peut réparer l’image système utilisée par SFC."}, {"heading": "Ordre pratique", "body": "Si nécessaire, exécuter DISM, attendre la fin, puis relancer sfc /scannow."}, {"heading": "Limite", "body": "Ces commandes ne réparent pas une panne physique de disque, de RAM ou de carte mère."}]}, {"id": "c09", "title": "Gestionnaire de périphériques et pilotes", "category": "Windows et pilotes", "level": "Débutant", "summary": "Repérer un périphérique et vérifier son pilote.", "sections": [{"heading": "Ouvrir", "body": "Clic droit sur Démarrer puis Gestionnaire de périphériques, ou exécuter devmgmt.msc."}, {"heading": "Observer", "body": "Un triangle jaune peut signaler un problème. Un périphérique absent peut aussi être désactivé, non détecté ou caché."}, {"heading": "Identifier", "body": "Consulter les propriétés et les identifiants matériels pour identifier précisément le composant."}, {"heading": "Installer", "body": "Privilégier le site du fabricant du PC ou du composant et choisir le pilote correspondant au modèle et à Windows."}, {"heading": "Après installation", "body": "Redémarrer si nécessaire et vérifier que le périphérique fonctionne."}]}, {"id": "c10", "title": "Diagnostiquer une connexion réseau", "category": "Réseau et commandes", "level": "Débutant", "summary": "Suivre une démarche simple pour une panne Internet.", "sections": [{"heading": "Définir la panne", "body": "Vérifier si un seul appareil est touché ou si tous les appareils sont sans connexion."}, {"heading": "Vérifier le lien", "body": "Contrôler câble Ethernet, Wi-Fi activé, mode avion et voyants du routeur."}, {"heading": "Adresse IP", "body": "Exécuter ipconfig /all pour consulter les interfaces et les paramètres IP."}, {"heading": "Tester la connexion", "body": "Essayer ping 127.0.0.1, puis ping vers la passerelle locale, puis vers une adresse Internet connue."}, {"heading": "Interpréter", "body": "Si l’adresse IP commence par 169.254, l’appareil n’a probablement pas reçu d’adresse du serveur DHCP."}, {"heading": "Prudence", "body": "Un échec de ping ne prouve pas toujours une coupure : certains équipements bloquent les requêtes ping."}]}, {"id": "c11", "title": "Commandes réseau utiles", "category": "Commandes Windows", "level": "Intermédiaire", "summary": "Quelques commandes de diagnostic à connaître.", "sections": [{"heading": "ipconfig", "body": "Affiche la configuration IP des interfaces."}, {"heading": "ipconfig /all", "body": "Affiche des détails comme adresse physique, DHCP et DNS."}, {"heading": "ipconfig /release puis ipconfig /renew", "body": "Libère puis demande une nouvelle configuration DHCP sur les interfaces concernées."}, {"heading": "ipconfig /flushdns", "body": "Vide le cache du résolveur DNS local."}, {"heading": "ping adresse", "body": "Teste la réponse réseau d’une destination."}, {"heading": "tracert nom-de-domaine", "body": "Affiche les étapes du trajet réseau vers une destination."}, {"heading": "nslookup nom-de-domaine", "body": "Interroge le DNS pour résoudre un nom."}]}, {"id": "c12", "title": "Wi-Fi absent sur un ordinateur", "category": "Fiche de dépannage", "level": "Intermédiaire", "summary": "Vérifier pourquoi l’option Wi-Fi n’apparaît plus.", "sections": [{"heading": "Contrôles simples", "body": "Vérifier le mode avion, le raccourci Wi-Fi et les paramètres réseau."}, {"heading": "Gestionnaire de périphériques", "body": "Chercher une carte réseau sans fil, y compris dans les périphériques cachés."}, {"heading": "Services Windows", "body": "Vérifier que le service Configuration automatique WLAN n’est pas désactivé."}, {"heading": "Pilote", "body": "Identifier le modèle exact de la carte et installer le pilote approprié depuis une source fiable."}, {"heading": "Matériel", "body": "Si la carte reste absente, envisager une désactivation dans l’UEFI, une carte débranchée ou une panne matérielle. Ne conclure qu’après vérification."}]}, {"id": "c13", "title": "Sécurité : reconnaître un logiciel malveillant", "category": "Sécurité informatique", "level": "Débutant", "summary": "Réagir prudemment à un comportement suspect.", "sections": [{"heading": "Signes possibles", "body": "Fenêtres publicitaires inhabituelles, redirections, programmes inconnus ou ralentissements soudains. Ces signes ne suffisent pas à confirmer une infection."}, {"heading": "Premières mesures", "body": "Éviter de saisir des mots de passe sur un appareil suspect et déconnecter le réseau si une activité malveillante semble active."}, {"heading": "Analyse", "body": "Utiliser un antivirus reconnu et à jour. Lancer une analyse complète ou hors ligne selon le cas."}, {"heading": "Après nettoyage", "body": "Mettre Windows et les applications à jour, vérifier les extensions du navigateur et changer les mots de passe depuis un appareil sain si nécessaire."}, {"heading": "Prévention", "body": "Éviter les logiciels piratés, pièces jointes inattendues et téléchargements provenant de sources douteuses."}]}, {"id": "c14", "title": "Sauvegarde des données du client", "category": "Bonne pratique", "level": "Débutant", "summary": "Protéger les fichiers avant une réparation risquée.", "sections": [{"heading": "Avant intervention", "body": "Demander au client quelles données sont importantes et obtenir son accord avant toute copie ou manipulation."}, {"heading": "Choisir le support", "body": "Utiliser un disque externe ou un emplacement de sauvegarde fiable avec suffisamment d’espace."}, {"heading": "Vérifier", "body": "Contrôler que les fichiers copiés s’ouvrent et que les dossiers importants sont présents."}, {"heading": "Confidentialité", "body": "Ne consulter que les fichiers nécessaires à l’intervention et protéger les données personnelles."}, {"heading": "Avant réinstallation", "body": "Ne jamais formater ou réinstaller Windows sans accord clair et sauvegarde vérifiée."}]}, {"id": "c15", "title": "Entretien préventif d’un ordinateur", "category": "Maintenance préventive", "level": "Débutant", "summary": "Réduire les risques de surchauffe et de panne.", "sections": [{"heading": "Extérieur", "body": "Nettoyer l’écran et le clavier avec des produits adaptés, sans pulvériser directement du liquide."}, {"heading": "Aération", "body": "Ne pas obstruer les entrées et sorties d’air. Utiliser l’ordinateur sur une surface stable."}, {"heading": "Ventilation interne", "body": "Le nettoyage interne doit être réalisé appareil éteint et débranché, avec des outils adaptés."}, {"heading": "Logiciel", "body": "Maintenir le système et les logiciels à jour, supprimer les programmes inutiles avec précaution."}, {"heading": "Suivi", "body": "Surveiller les températures, bruits inhabituels et performances. Noter les interventions réalisées."}]}, {"id": "c16", "title": "Imprimante : premières vérifications", "category": "Périphériques", "level": "Débutant", "summary": "Résoudre les problèmes d’impression les plus courants.", "sections": [{"heading": "Contrôles", "body": "Vérifier l’alimentation, le papier, les cartouches/toners, les voyants et l’absence de bourrage."}, {"heading": "Connexion", "body": "Contrôler USB ou réseau et confirmer que le PC utilise la bonne imprimante."}, {"heading": "File d’attente", "body": "Ouvrir la file d’impression et supprimer les tâches bloquées si cela est approprié."}, {"heading": "Pilote", "body": "Vérifier le pilote et le modèle exact de l’imprimante."}, {"heading": "Test", "body": "Imprimer une page de test depuis Windows pour séparer un problème applicatif d’un problème général."}]}, {"id": "c17", "title": "Invite de commandes et PowerShell", "category": "Outils Windows", "level": "Intermédiaire", "summary": "Différencier deux outils utiles au diagnostic.", "sections": [{"heading": "Invite de commandes (CMD)", "body": "Interpréteur historique permettant notamment d’exécuter ipconfig, ping, chkdsk et sfc."}, {"heading": "PowerShell", "body": "Environnement plus moderne et puissant pour automatiser des tâches et administrer Windows."}, {"heading": "Droits administrateur", "body": "Certaines commandes nécessitent une ouverture en tant qu’administrateur."}, {"heading": "Prudence", "body": "Lire et comprendre une commande avant de l’exécuter, surtout si elle supprime, formate ou modifie des paramètres."}]}, {"id": "c18", "title": "Lire un écran bleu Windows", "category": "Fiche de dépannage", "level": "Intermédiaire", "summary": "Collecter des indices sans tirer de conclusion hâtive.", "sections": [{"heading": "Noter le code", "body": "Photographier le code d’arrêt et noter ce qui s’est passé juste avant l’erreur."}, {"heading": "Contexte", "body": "Vérifier si le problème survient après une mise à jour, l’installation d’un pilote ou un changement matériel."}, {"heading": "Contrôles", "body": "Consulter l’historique de fiabilité et les journaux Windows, puis vérifier les pilotes et l’état du stockage."}, {"heading": "Mémoire et matériel", "body": "Un test mémoire ou une vérification matérielle peut être utile selon les indices."}, {"heading": "Conclusion", "body": "Un code d’arrêt est un indice, pas une preuve unique de la pièce défectueuse."}]}];
-
+// CONFIGURATION FIREBASE - ATELIER MI
+let firebaseApp = null;
+let firebaseAuth = null;
+let firebaseDB = null;
 function normalizeDB(data){
  const normalized = {...emptyDB,...(data && typeof data === "object" ? data : {})};
  // Une ancienne sauvegarde peut contenir une collection absente ou invalide.
@@ -195,7 +368,45 @@ function loadDB(){
   return normalizeDB(null);
  }
 }
-function saveDB(){ localStorage.setItem(DB_KEY,JSON.stringify(db)); }
+
+function addAuditEntry(action,collectionKey,item,previous=null){
+ if(!currentUser?.uid)return;
+ const labels={clients:"Client",devices:"Appareil",interventions:"Intervention",diagnostics:"Diagnostic",knowledge:"Fiche technique",stock:"Article de stock",invoices:"Devis / facture"};
+ const actorName=[window.atelierProfile?.firstName,window.atelierProfile?.lastName].filter(Boolean).join(" ")||currentUser.displayName||currentUser.email||"Utilisateur";
+ const itemName=item?.name||item?.title||item?.problem||item?.symptom||(item?.brand&&[item.brand,item.model].filter(Boolean).join(" "))||labels[collectionKey]||"Élément";
+ db.auditLog=Array.isArray(db.auditLog)?db.auditLog:[];
+ db.auditLog.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),action,collection:collectionKey,collectionLabel:labels[collectionKey]||collectionKey,itemId:item?.id??null,itemLabel:String(itemName).slice(0,140),actor:actorName,actorEmail:currentUser.email||"",at:new Date().toISOString()});
+ db.auditLog=db.auditLog.slice(0,500);
+}
+function saveDB(){
+ if(!currentUser || !currentUser.uid) return;
+ localStorage.setItem(DB_KEY,JSON.stringify(db));
+ // Garder une trace locale tant que Firebase n'a pas confirmé l'envoi.
+ const uid=currentUser.uid;
+ try{
+  localStorage.setItem("atelierMI_cloud_pending_"+uid+"_v1","1");
+  const revisionKey="atelierMI_cloud_revision_"+uid+"_v1";
+  localStorage.setItem(revisionKey,String(Number(localStorage.getItem(revisionKey)||0)+1));
+ }catch(error){
+  console.error("Atelier MI : impossible de marquer les modifications en attente",error);
+ }
+ if(typeof window.scheduleAtelierCloudSync==="function") window.scheduleAtelierCloudSync();
+}
+function switchUserData(uid){
+ const legacyKey="atelierMI_full_v1";
+ const userKey="atelierMI_user_"+uid+"_v1";
+ const migrationKey="atelierMI_legacy_migration_done";
+ if(!localStorage.getItem(userKey) && !localStorage.getItem(migrationKey) && localStorage.getItem(legacyKey)){
+  const move=confirm("Des données locales d'une ancienne utilisation d'Atelier MI ont été trouvées sur cet appareil. Veux-tu les transférer dans ce compte ? Elles ne seront pas supprimées de l'ancienne sauvegarde.");
+  if(move) localStorage.setItem(userKey,localStorage.getItem(legacyKey));
+  localStorage.setItem(migrationKey,"1");
+ }
+ DB_KEY=userKey;
+ db=loadDB();
+ render();
+}
+window.switchUserData=switchUserData;
+
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function money(v){return Number(v||0).toLocaleString("fr-FR")+" FCFA";}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2400);}
@@ -217,9 +428,31 @@ const config = {
 };
 function statusBadge(s){let c=["Terminée","Livrée","Payé","Résolu","Accepté"].includes(s)?"green":["En attente","En diagnostic","En réparation","En attente de pièce","Envoyé"].includes(s)?"orange":["Annulé","Non résolu"].includes(s)?"red":"";return `<span class="badge ${c}">${esc(s||"—")}</span>`;}
 function page(title,subtitle,html){document.getElementById("pageTitle").textContent=title;document.getElementById("pageSubtitle").textContent=subtitle;document.getElementById("pageContent").innerHTML=html;document.getElementById("headerAdd").classList.toggle("hidden",!config[currentPage]);document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===currentPage));}
+window.deleteAuditActivity=async function(id){
+ const entry=(db.auditLog||[]).find(item=>item.id===id);
+ if(!entry)return;
+ if(!confirm("Supprimer définitivement cette activité de l’historique ?"))return;
+ const password=await window.atelierAskPassword("Pour confirmer, saisis le mot de passe de ton compte Atelier MI.");
+ if(password===null)return;
+ if(!password.trim()){alert("Le mot de passe est obligatoire.");return;}
+ try{
+  if(typeof window.atelierReauthenticate!=="function")throw new Error("La vérification du compte est indisponible. Réessaie après avoir rechargé l’application.");
+  await window.atelierReauthenticate(password);
+  db.auditLog=(db.auditLog||[]).filter(item=>item.id!==id);
+  saveDB();
+  renderSettings();
+  toast("Activité supprimée.");
+ }catch(error){
+  console.error("Atelier MI : suppression d’activité refusée",error);
+  alert(error.code==="auth/wrong-password"||error.code==="auth/invalid-credential"?"Mot de passe incorrect. Aucune activité n’a été supprimée.":error.message||"Impossible de vérifier le mot de passe. Aucune activité n’a été supprimée.");
+ }
+};
+window.renderSettings=renderSettings;
 function render(){
  if(currentPage==="dashboard") return renderDashboard();
  if(currentPage==="reports") return renderReports();
+ if(currentPage==="account") return renderAccount();
+ if(currentPage==="backup") return renderBackup();
  if(currentPage==="settings") return renderSettings();
  if(currentPage==="diagnostics") return renderCollection("diagnostics");
  if(currentPage==="knowledge") return renderKnowledge();
@@ -329,7 +562,29 @@ function openForm(key,id=null){
  document.getElementById("modal").classList.add("show");
 }
 function closeForm(){document.getElementById("modal").classList.remove("show");document.getElementById("dataForm").reset();editing=null;activeCollection=null;}
-function removeItem(key,id){if(key==="clients"&&db.devices.some(x=>String(x.clientId)===String(id))){alert("Ce client possède des appareils enregistrés. Supprime ou réattribue d'abord ses appareils et historiques.");return;}if(key==="devices"&&(db.interventions.some(x=>String(x.deviceId)===String(id))||db.diagnostics.some(x=>String(x.deviceId)===String(id)))){alert("Cet appareil est lié à un diagnostic ou une intervention. Conserve-le pour préserver l'historique.");return;}if(!confirm("Confirmer la suppression de cet élément ?"))return;db[key]=db[key].filter(x=>x.id!==id);saveDB();render();toast("Élément supprimé.");}
+async function requireAccountPassword(message){
+ const password=await window.atelierAskPassword(message||"Pour confirmer cette suppression, saisis le mot de passe de ton compte Atelier MI.");
+ if(password===null)return false;
+ if(!password.trim()){alert("Le mot de passe est obligatoire. Aucune suppression effectuée.");return false;}
+ try{
+  if(typeof window.atelierReauthenticate!=="function")throw new Error("La vérification du compte est indisponible. Recharge l’application puis réessaie.");
+  await window.atelierReauthenticate(password);
+  return true;
+ }catch(error){
+  console.error("Atelier MI : vérification avant suppression refusée",error);
+  alert(error.code==="auth/wrong-password"||error.code==="auth/invalid-credential"?"Mot de passe incorrect. Aucune suppression effectuée.":error.message||"Impossible de vérifier le mot de passe. Aucune suppression effectuée.");
+  return false;
+ }
+}
+async function removeItem(key,id){
+ if(key==="clients"&&db.devices.some(x=>String(x.clientId)===String(id))){alert("Ce client possède des appareils enregistrés. Supprime ou réattribue d'abord ses appareils et historiques.");return;}
+ if(key==="devices"&&(db.interventions.some(x=>String(x.deviceId)===String(id))||db.diagnostics.some(x=>String(x.deviceId)===String(id)))){alert("Cet appareil est lié à un diagnostic ou une intervention. Conserve-le pour préserver l'historique.");return;}
+ if(!confirm("Confirmer la suppression de cet élément ?"))return;
+ if(!await requireAccountPassword())return;
+ const item=db[key].find(x=>String(x.id)===String(id));
+ if(item)addAuditEntry("Suppression",key,item);
+ db[key]=db[key].filter(x=>x.id!==id);saveDB();render();toast("Élément supprimé.");
+}
 document.getElementById("dataForm").addEventListener("submit",e=>{
  e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());
  if(activeCollection==="devices"){const cl=db.clients.find(x=>String(x.id)===String(data.clientId));data.client=cl?.name||"";}
@@ -337,16 +592,20 @@ document.getElementById("dataForm").addEventListener("submit",e=>{
  if(activeCollection==="interventions"){const d=db.devices.find(x=>String(x.id)===String(data.deviceId));const cl=db.clients.find(x=>String(x.id)===String(d?.clientId));data.clientId=cl?.id||"";data.client=cl?.name||"";data.phone=cl?.phone||"";data.device=d?[d.brand,d.model].filter(Boolean).join(" "):"";data.brandmodel=data.device;const dg=db.diagnostics.find(x=>String(x.id)===String(data.diagnosticId));if(dg){data.diagnosis=[dg.cause,dg.solution].filter(Boolean).join(" — ");}}
  if(activeCollection==="invoices"){const j=db.interventions.find(x=>String(x.id)===String(data.interventionId));const d=db.devices.find(x=>String(x.id)===String(j?.deviceId));const cl=db.clients.find(x=>String(x.id)===String(d?.clientId));data.client=cl?.name||"";if(!data.description)data.description=j?.problem||j?.work||"Prestation de maintenance";}
  if(activeCollection==="stock"||activeCollection==="invoices"||activeCollection==="interventions")for(const k of ["quantity","minimum","unitPrice","amount","cost"])if(data[k]!==undefined)data[k]=Number(data[k]||0);
- if(editing){const i=db[activeCollection].findIndex(x=>x.id===editing);if(i>=0)db[activeCollection][i]={...db[activeCollection][i],...data};}
- else db[activeCollection].unshift({id:Date.now(),createdAt:new Date().toISOString(),...data});
+ if(editing){
+  const i=db[activeCollection].findIndex(x=>x.id===editing);
+  if(i>=0){const previous=JSON.parse(JSON.stringify(db[activeCollection][i]));db[activeCollection][i]={...db[activeCollection][i],...data};addAuditEntry("Modification",activeCollection,db[activeCollection][i],previous);}
+ }else{const created={id:Date.now(),createdAt:new Date().toISOString(),...data};db[activeCollection].unshift(created);addAuditEntry("Création",activeCollection,created);}
  saveDB();closeForm();render();toast("Enregistrement effectué.");
 });
 document.getElementById("modalClose").onclick=closeForm;
 document.getElementById("cancelForm").onclick=closeForm;
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeForm();});
-function navigate(p){currentPage=p;render();}
+function navigate(p){currentPage=p;window.currentPage=p;render();}
 document.getElementById("navigation").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)navigate(b.dataset.page);});
 document.getElementById("headerAdd").onclick=()=>{if(config[currentPage])openForm(currentPage);};
+
+
 function renderReports(){
  const completed=db.interventions.filter(x=>["Terminée","Livrée"].includes(x.status)).length;
  const pending=db.interventions.length-completed;
@@ -364,13 +623,58 @@ function renderReports(){
  <section class="panel" style="margin-top:16px"><div class="panel-head"><h3>État des interventions</h3><button class="btn secondary small" onclick="window.print()">Imprimer le rapport</button></div>
  ${db.interventions.length?tableHTML("interventions",db.interventions,false):`<div class="empty">Aucune donnée disponible.</div>`}</section>`);
 }
-function renderSettings(){
- page("Sauvegarde et paramètres","Protégez vos données et transférez-les si nécessaire.",`
- <section class="panel"><h3>Sauvegarder les données</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Téléchargez une copie de vos clients, appareils, interventions, diagnostics, fiches techniques, stocks et factures. Conservez ce fichier dans un endroit sûr.</p><button class="btn" onclick="exportData()">Télécharger une sauvegarde</button></section>
- <section class="panel"><h3>Restaurer une sauvegarde</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Sélectionnez un fichier JSON précédemment exporté depuis Atelier MI. La restauration remplacera les données actuellement présentes dans cette application.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn secondary" style="margin-top:12px" onclick="importData()">Restaurer la sauvegarde</button></section>
- <section class="panel"><h3>Informations</h3><p style="font-size:12px;color:var(--muted);line-height:1.8">Atelier MI · Version 1.0<br>Application locale, conçue pour fonctionner hors connexion.<br>Les données restent dans le stockage du navigateur sur cet appareil. Exportez régulièrement une sauvegarde.</p></section>
- <section class="panel"><h3>Réinitialisation</h3><p style="font-size:12px;color:var(--muted)">Supprime définitivement les données locales de cette application.</p><button class="btn danger" onclick="resetData()">Effacer toutes les données</button></section>`);
+function renderAccount(){
+ const p=window.atelierProfile||{};
+ const editing=window.profileEditMode===true;
+ const shown=(value)=>value?esc(value):'<span style="color:var(--muted)">Non renseigné</span>';
+ const editingPhotoPanel=`<div class="form-group full"><label>Photo de profil</label><div class="profile-photo-edit"><div class="profile-avatar">${p.photoDataUrl?`<img src="${p.photoDataUrl}" alt="Photo de profil">`:'<span>👤</span>'}</div><div class="profile-photo-actions"><label class="btn secondary small" for="profilePhotoInput">Changer la photo</label><input id="profilePhotoInput" type="file" accept="image/*" hidden><button class="btn secondary small" id="removeProfilePhoto" type="button" ${p.photoDataUrl?'':'disabled'}>Supprimer la photo</button><span id="photoMessage" class="profile-photo-help">Image JPG, PNG ou autre format image (5 Mo maximum).</span></div></div></div>`;
+ const displayPhotoPanel=`<div class="form-group full"><label>Photo de profil</label><div class="profile-photo-display">${p.photoDataUrl?`<button class="profile-avatar profile-avatar-clickable" type="button" data-open-profile-photo aria-label="Agrandir la photo de profil"><img src="${p.photoDataUrl}" alt="Photo de profil"></button>`:'<div class="profile-avatar"><span>👤</span></div>'}</div></div>`;
+ const profileContent=editing?`
+ <form id="profileForm" class="form-grid">
+  ${editingPhotoPanel}
+  <div class="form-group"><label>Nom</label><input name="lastName" value="${esc(p.lastName||"")}" required maxlength="80"></div>
+  <div class="form-group"><label>Prénom(s)</label><input name="firstName" value="${esc(p.firstName||"")}" required maxlength="100"></div>
+  <div class="form-group full"><label>Adresse e-mail de connexion</label><input value="${esc(window.currentUser?.email||p.email||"")}" disabled></div>
+  <div class="form-group full"><label>Entreprise / atelier (facultatif)</label><input name="company" value="${esc(p.company||"")}" maxlength="120" placeholder="Nom de ton atelier"></div>
+  <div class="form-group full"><label>Téléphone (facultatif)</label><input name="phone" value="${esc(p.phone||"")}" maxlength="30" placeholder="Ton numéro de téléphone"></div>
+  <div class="form-group full"><div class="toolbar"><button class="btn" type="submit">Enregistrer les modifications</button><button class="btn secondary" type="button" onclick="window.toggleProfileEdit(false)">Annuler</button></div><p id="profileMessage" class="auth-message" aria-live="polite"></p></div>
+ </form>`:`
+ ${displayPhotoPanel}
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+  <div class="report-box"><span style="font-size:11px;color:var(--muted)">Nom</span><div style="font-size:14px;margin-top:7px">${shown(p.lastName)}</div></div>
+  <div class="report-box"><span style="font-size:11px;color:var(--muted)">Prénom(s)</span><div style="font-size:14px;margin-top:7px">${shown(p.firstName)}</div></div>
+  <div class="report-box"><span style="font-size:11px;color:var(--muted)">Adresse e-mail</span><div style="font-size:14px;margin-top:7px;overflow-wrap:anywhere">${shown(window.currentUser?.email||p.email)}</div></div>
+  <div class="report-box"><span style="font-size:11px;color:var(--muted)">Entreprise / atelier</span><div style="font-size:14px;margin-top:7px">${shown(p.company)}</div></div>
+  <div class="report-box"><span style="font-size:11px;color:var(--muted)">Téléphone</span><div style="font-size:14px;margin-top:7px">${shown(p.phone)}</div></div>
+ </div>`;
+ page("Mon compte","Gère ta photo de profil et tes informations personnelles.",`
+ <section class="panel"><div class="panel-head"><div><h3>Mon profil professionnel</h3><span class="badge green">Compte connecté</span></div>${editing?'<button class="btn secondary small" type="button" onclick="window.toggleProfileEdit(false)">Annuler</button>':'<button class="btn small" type="button" onclick="window.toggleProfileEdit(true)">Modifier le profil</button>'}</div>
+ <p style="color:var(--muted);font-size:12px;line-height:1.6">Ces informations pourront apparaître sur tes devis et factures. Ton adresse e-mail de connexion ne peut pas être modifiée ici.</p>
+ ${profileContent}</section>
+ `);
 }
+window.renderAccount=renderAccount;
+function renderBackup(){
+ page("Sauvegarde","Protège tes données et restaure une copie de ton atelier.",`
+ <section class="panel"><h3>Sauvegarde automatique</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Atelier MI conserve automatiquement dans ton espace privé Firebase une copie quotidienne de l’état précédent tes mises à jour. Les sept dernières sauvegardes quotidiennes sont conservées pour chaque catégorie de données. Cette protection nécessite une connexion Internet.</p><p id="autoBackupState" style="font-size:12px;color:var(--muted)">La prochaine sauvegarde sera créée lors d’une synchronisation en ligne.</p></section>
+ <section class="panel"><h3>Sauvegarder les données</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Télécharge une copie de tes clients, appareils, interventions, diagnostics, fiches techniques, stocks et factures sur ton appareil.</p><button class="btn" onclick="exportData()">Télécharger une sauvegarde</button></section>
+ <section class="panel"><h3>Restaurer une sauvegarde</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">La restauration remplacera les données actuellement présentes dans cet espace utilisateur. Assure-toi de choisir le bon fichier JSON.</p><input type="file" class="field" id="importFile" accept=".json,application/json"><button class="btn secondary" style="margin-top:12px" onclick="importData()">Restaurer la sauvegarde</button></section>
+ <section class="panel"><h3>Conseil</h3><p style="color:var(--muted);font-size:12px;line-height:1.6">Télécharge régulièrement une sauvegarde sur ton appareil, même si la synchronisation en ligne est activée. Conserve le fichier dans un endroit sûr.</p></section>
+ `);
+}
+function renderSettings(){
+ page("Paramètres","Consulte l’état de synchronisation, l’historique et les réglages de ton espace Atelier MI.",`
+ <section class="panel"><div class="panel-head"><h3>Synchronisation en ligne</h3><span class="badge" id="syncStateLabel">Préparation...</span></div><p id="syncStateDescription" style="color:var(--muted);font-size:12px;line-height:1.6">Préparation de la synchronisation de tes données personnelles avec ton compte.</p><p style="font-size:12px;line-height:1.6">Tes clients, appareils, interventions, diagnostics, fiches techniques, stocks et factures seront associés à ton compte. Tu pourras les retrouver sur un autre appareil en te connectant avec la même adresse e-mail. Les modifications faites hors connexion seront mises en attente et envoyées au retour d'Internet.</p></section>
+ <section class="panel"><div class="panel-head"><h3>Historique des opérations</h3><span class="badge">${(db.auditLog||[]).length} opération(s)</span></div><p style="color:var(--muted);font-size:12px;line-height:1.6">Les créations, modifications et suppressions sont enregistrées automatiquement avec le compte utilisateur et la date. Les 500 opérations les plus récentes sont conservées.</p>${(db.auditLog||[]).length ? '<div class="table-wrap"><table><thead><tr><th>Date et heure</th><th>Utilisateur</th><th>Opération</th><th>Élément</th><th>Action</th></tr></thead><tbody>'+db.auditLog.slice(0,50).map(entry=>'<tr><td>'+esc(new Date(entry.at).toLocaleString("fr-FR"))+'</td><td>'+esc(entry.actor||entry.actorEmail||"Utilisateur")+'</td><td>'+esc(entry.action)+' — '+esc(entry.collectionLabel||entry.collection)+'</td><td>'+esc(entry.itemLabel||"Élément")+'</td><td><button class="btn danger small" type="button" data-delete-audit="'+esc(entry.id)+'">Supprimer</button></td></tr>').join("")+'</tbody></table></div>' : '<div class="empty">Aucune opération enregistrée pour le moment. Les prochaines créations, modifications et suppressions apparaîtront ici.</div>'}</section>
+ <section class="panel"><h3>Informations</h3><p style="font-size:12px;color:var(--muted);line-height:1.8">Atelier MI · Version 1.2<br>Les données de travail sont enregistrées sur cet appareil et synchronisées avec ton espace privé Firebase lorsque la connexion est disponible.</p></section>
+ <section class="panel"><h3>Réinitialisation</h3><p style="font-size:12px;color:var(--muted)">Supprime définitivement les données locales de ce compte sur cet appareil.</p><button class="btn danger" onclick="resetData()">Effacer toutes les données</button></section>
+ `);
+ document.querySelectorAll("[data-delete-audit]").forEach(button=>{button.addEventListener("click",()=>window.deleteAuditActivity(button.dataset.deleteAudit));});
+ window.refreshAtelierWorkspaceSyncStatus?.();
+}
+window.renderSettings=renderSettings;
+window.renderBackup=renderBackup;
+window.toggleProfileEdit=(editing)=>{window.profileEditMode=editing;renderAccount();};
 function exportData(){
  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="sauvegarde-atelier-mi.json";a.click();URL.revokeObjectURL(url);toast("Sauvegarde téléchargée.");
@@ -379,12 +683,18 @@ function importData(){
  const f=document.getElementById("importFile").files[0];if(!f){alert("Choisissez d'abord un fichier de sauvegarde.");return;}
  const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data!=="object")throw Error();db=normalizeDB(data);saveDB();render();toast("Sauvegarde restaurée.");}catch(e){alert("Fichier invalide ou incompatible.");}};reader.readAsText(f);
 }
-function resetData(){if(!confirm("Attention : toutes les données seront supprimées. Continuer ?"))return;db=JSON.parse(JSON.stringify(emptyDB));saveDB();render();toast("Données effacées.");}
+async function resetData(){if(!confirm("Attention : toutes les données seront supprimées. Continuer ?"))return;if(!await requireAccountPassword("Pour effacer toutes les données de ce compte sur cet appareil, saisis ton mot de passe."))return;db=JSON.parse(JSON.stringify(emptyDB));saveDB();render();toast("Données effacées.");}
 function printInvoice(id){
  const x=db.invoices.find(i=>i.id===id);if(!x)return;
  const w=window.open("","_blank");if(!w){alert("Autorisez les fenêtres contextuelles pour imprimer.");return;}
- w.document.write(`<html><head><title>${esc(x.kind)} ${esc(x.number)}</title><style>body{font-family:Arial;padding:35px;color:#172033}h1{color:#167eb5}hr{margin:25px 0}p{line-height:1.7}.total{font-size:22px;font-weight:bold;margin-top:30px}</style></head><body><h1>ATELIER MI</h1><p>Maintenance informatique</p><hr><h2>${esc(x.kind)} : ${esc(x.number)}</h2><p><b>Client :</b> ${esc(x.client)}<br><b>Date :</b> ${esc(x.date||"")}</p><hr><h3>Description</h3><p>${esc(x.description)}</p><p class="total">Montant : ${money(x.amount)}</p><p>Statut : ${esc(x.status)}</p><hr><p>Merci pour votre confiance.</p><script>window.print();<\/script>
-</body></html>`);w.document.close();
+ const p=window.atelierProfile||{};
+ const owner=[p.firstName,p.lastName].filter(Boolean).join(" ")||"Atelier MI";
+ const business=p.company||"Maintenance informatique";
+ w.document.write(`<html><head><title>${esc(x.kind)} ${esc(x.number)}</title><style>body{font-family:Arial;padding:35px;color:#172033}h1{color:#d97706;margin-bottom:5px}.muted{color:#64748b;font-size:13px}hr{margin:25px 0;border:0;border-top:1px solid #ddd}p{line-height:1.7}.total{font-size:22px;font-weight:bold;margin-top:30px}</style></head><body><h1>${esc(p.company||"ATELIER MI")}</h1><p class="muted">${esc(owner)} · ${esc(business)}<br>${esc(p.email||window.currentUser?.email||"")}${p.phone?" · "+esc(p.phone):""}</p><hr><h2>${esc(x.kind)} : ${esc(x.number)}</h2><p><b>Client :</b> ${esc(x.client)}<br><b>Date :</b> ${esc(x.date||"")}</p><hr><h3>Description</h3><p>${esc(x.description)}</p><p class="total">Montant : ${money(x.amount)}</p><p>Statut : ${esc(x.status)}</p><hr><p>Merci pour votre confiance.</p><script>window.print();<\/script><!-- Redéploiement GitHub Pages après mise à jour des permissions Actions -->
+
+
+</body></html>`);
+ w.document.close();
 }
 try {
  render();
@@ -394,6 +704,585 @@ try {
  if(area) area.innerHTML = `<section class="panel"><h3>Impossible d’afficher le tableau de bord</h3><p style="color:var(--muted);font-size:13px;line-height:1.6">Les données locales semblent contenir un ancien format. Recharge la page. Si le problème persiste, ouvre Paramètres / Sauvegarde ou contacte le support avec cette capture.</p><button class="btn" onclick="localStorage.removeItem(DB_KEY);location.reload()">Réinitialiser les données locales</button><p style="font-size:11px;color:var(--muted)">Attention : cette action efface uniquement les données enregistrées sur ce navigateur.</p></section>`;
 }
 </script>
+  
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, collection, getDocs, getDocsFromServer,
+  query, orderBy, deleteDoc, onSnapshot, enableIndexedDbPersistence, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDXI6wkxJHR0V5A_PqfCbUSpKgrLtq3d_s",
+  authDomain: "atelier-mi.firebaseapp.com",
+  projectId: "atelier-mi",
+  storageBucket: "atelier-mi.firebasestorage.app",
+  messagingSenderId: "665903979774",
+  appId: "1:665903979774:web:dc932b321af6c59046d9af",
+  measurementId: "G-Y8FYVWKYN0"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const firestore=getFirestore(app);
+window.firebaseApp=app;
+window.firebaseAuth=auth;
+window.atelierReauthenticate=async(password)=>{
+ if(!auth.currentUser||!auth.currentUser.email)throw new Error("Aucun compte connecté.");
+ const credential=EmailAuthProvider.credential(auth.currentUser.email,password);
+ await reauthenticateWithCredential(auth.currentUser,credential);
+};
+window.firebaseDB=firestore;
+
+// Activation facultative du cache Firestore en arrière-plan.
+// Ne jamais attendre cette opération avant d'enregistrer l'état de session :
+ // sur certains navigateurs/appareils, IndexedDB peut rester bloqué.
+let persistenceReady=false;
+enableIndexedDbPersistence(firestore).then(()=>{
+  persistenceReady=true;
+  console.info("Atelier MI : cache Firestore hors connexion activé.");
+}).catch(error=>{
+  console.warn("Atelier MI : cache Firestore hors connexion non activé.",error);
+});
+
+const workspaceCollections=["clients","devices","interventions","diagnostics","knowledge","stock","invoices","auditLog"];
+let workspaceUnsubscribers=[];
+let workspaceSyncReady=false;
+let workspaceSyncTimer=null;
+let workspaceSyncRunning=false;
+let workspaceSyncAgain=false;
+
+function updateWorkspaceSyncStatus(state,description){
+  window.atelierWorkspaceSyncStatus={state,description};
+  const label=document.getElementById("syncStateLabel");
+  const detail=document.getElementById("syncStateDescription");
+  if(label){label.textContent=state;label.className="badge "+(state==="Synchronisé"?"green":state==="Hors connexion"?"orange":"");}
+  if(detail)detail.textContent=description;
+}
+window.refreshAtelierWorkspaceSyncStatus=()=>{
+  const current=window.atelierWorkspaceSyncStatus;
+  if(current)updateWorkspaceSyncStatus(current.state,current.description);
+};
+function workspaceRef(uid,key){
+  return doc(firestore,"users",uid,"workspace",key);
+}
+function stopWorkspaceListeners(){
+  workspaceUnsubscribers.forEach(unsubscribe=>{try{unsubscribe();}catch(e){}});
+  workspaceUnsubscribers=[];
+}
+async function createDailyCloudBackup(uid){
+  const day=new Date().toISOString().slice(0,10);
+  const markerKey="atelierMI_cloud_backup_day_"+uid+"_v1";
+  if(localStorage.getItem(markerKey)===day)return;
+  const backupCollection=collection(firestore,"users",uid,"backups");
+  const backupWrites=[];
+  for(const key of workspaceCollections){
+    const current=await getDoc(workspaceRef(uid,key));
+    if(!current.exists())continue;
+    const backupId=day+"_"+key;
+    const backupRef=doc(firestore,"users",uid,"backups",backupId);
+    const existing=await getDoc(backupRef);
+    if(!existing.exists()){
+      const data=current.data()||{};
+      if(!Array.isArray(data.items)||data.items.length===0)continue;
+      backupWrites.push(setDoc(backupRef,{
+        collection:key,
+        items:data.items,
+        backupDate:day,
+        createdAt:serverTimestamp()
+      }));
+    }
+  }
+  if(backupWrites.length===0)return;
+  await Promise.all(backupWrites);
+  // Conserver les sept sauvegardes quotidiennes les plus récentes par collection.
+  const allBackups=await getDocs(query(backupCollection,orderBy("createdAt","desc")));
+  const grouped={};
+  allBackups.forEach(item=>{
+    const key=item.data()?.collection||"";
+    (grouped[key]||(grouped[key]=[])).push(item);
+  });
+  const removals=[];
+  Object.values(grouped).forEach(items=>{
+    items.slice(7).forEach(item=>removals.push(deleteDoc(item.ref)));
+  });
+  if(removals.length)await Promise.all(removals);
+  localStorage.setItem(markerKey,day);
+}
+async function writeWorkspaceSnapshot(uid){
+  if(!auth.currentUser||auth.currentUser.uid!==uid||!workspaceSyncReady)return;
+  if(workspaceSyncRunning){workspaceSyncAgain=true;return;}
+  workspaceSyncRunning=true;
+  updateWorkspaceSyncStatus("Synchronisation...","Envoi des dernières modifications vers ton espace privé.");
+  const pendingKey="atelierMI_cloud_pending_"+uid+"_v1";
+  const revisionKey="atelierMI_cloud_revision_"+uid+"_v1";
+  const revisionAtStart=Number(localStorage.getItem(revisionKey)||0);
+  try{
+    // Capturer un instantané cohérent avant l'envoi.
+    const snapshot=normalizeDB(JSON.parse(JSON.stringify(db)));
+    // Sauvegarder l’état cloud précédent avant de le remplacer.
+    await createDailyCloudBackup(uid);
+    await Promise.all(workspaceCollections.map(key=>setDoc(workspaceRef(uid,key),{
+      items:Array.isArray(snapshot[key])?snapshot[key]:[],
+      updatedAt:serverTimestamp()
+    })));
+    if(Number(localStorage.getItem(revisionKey)||0)===revisionAtStart){
+      localStorage.removeItem(pendingKey);
+      updateWorkspaceSyncStatus("Synchronisé","Les dernières modifications ont été confirmées par Firebase.");
+    }else{
+      updateWorkspaceSyncStatus("Synchronisation...","De nouvelles modifications sont encore à envoyer.");
+      workspaceSyncAgain=true;
+    }
+  }catch(error){
+    console.error("Atelier MI : synchronisation en attente",error);
+    updateWorkspaceSyncStatus(navigator.onLine?"En attente":"Hors connexion",
+      navigator.onLine?"Les modifications sont conservées sur cet appareil. La synchronisation sera réessayée automatiquement.":"Tes modifications restent enregistrées sur cet appareil et seront envoyées au retour d'Internet.");
+  }finally{
+    workspaceSyncRunning=false;
+    if(workspaceSyncAgain){
+      workspaceSyncAgain=false;
+      if(workspaceSyncReady&&auth.currentUser?.uid===uid)writeWorkspaceSnapshot(uid);
+    }
+  }
+}
+function scheduleWorkspaceSync(){
+  if(!workspaceSyncReady||!auth.currentUser)return;
+  clearTimeout(workspaceSyncTimer);
+  workspaceSyncTimer=setTimeout(()=>writeWorkspaceSnapshot(auth.currentUser.uid),650);
+}
+window.scheduleAtelierCloudSync=scheduleWorkspaceSync;
+
+async function initializeWorkspaceSync(user){
+  const uid=user.uid;
+  workspaceSyncReady=false;
+  stopWorkspaceListeners();
+  updateWorkspaceSyncStatus("Connexion au cloud...","Vérification des données associées à ton compte.");
+  try{
+    const remote=await getDocsFromServer(collection(firestore,"users",uid,"workspace"));
+    const pendingKey="atelierMI_cloud_pending_"+uid+"_v1";
+    const revisionKey="atelierMI_cloud_revision_"+uid+"_v1";
+    const hasLocalPendingChanges=localStorage.getItem(pendingKey)==="1";
+    if(remote.empty){
+      // Premier démarrage : envoyer les données locales existantes sans les effacer.
+      updateWorkspaceSyncStatus("Premier transfert...","Création de ton espace cloud personnel.");
+      const revisionAtStart=Number(localStorage.getItem(revisionKey)||0);
+      const localSnapshot=normalizeDB(JSON.parse(JSON.stringify(db)));
+      await Promise.all(workspaceCollections.map(key=>setDoc(workspaceRef(uid,key),{
+        items:Array.isArray(localSnapshot[key])?localSnapshot[key]:[],
+        updatedAt:serverTimestamp()
+      })));
+      if(Number(localStorage.getItem(revisionKey)||0)===revisionAtStart) localStorage.removeItem(pendingKey);
+    }else if(hasLocalPendingChanges){
+      // Priorité aux modifications locales non confirmées : ne pas les remplacer
+      // par une version cloud plus ancienne au retour de la connexion.
+      updateWorkspaceSyncStatus("Récupération des modifications...","Envoi des changements conservés sur cet appareil.");
+      const revisionAtStart=Number(localStorage.getItem(revisionKey)||0);
+      const localSnapshot=normalizeDB(JSON.parse(JSON.stringify(db)));
+      await Promise.all(workspaceCollections.map(key=>setDoc(workspaceRef(uid,key),{
+        items:Array.isArray(localSnapshot[key])?localSnapshot[key]:[],
+        updatedAt:serverTimestamp()
+      })));
+      if(Number(localStorage.getItem(revisionKey)||0)===revisionAtStart) localStorage.removeItem(pendingKey);
+    }else{
+      const cloudData={...emptyDB};
+      remote.forEach(item=>{
+        if(workspaceCollections.includes(item.id)){
+          const values=item.data()?.items;
+          cloudData[item.id]=Array.isArray(values)?values:[];
+        }
+      });
+      db=normalizeDB(cloudData);
+      localStorage.setItem(DB_KEY,JSON.stringify(db));
+      render();
+      // Les éventuelles collections absentes d'une ancienne version sont créées.
+      const present=new Set(remote.docs.map(item=>item.id));
+      await Promise.all(workspaceCollections.filter(key=>!present.has(key)).map(key=>setDoc(workspaceRef(uid,key),{
+        items:[],updatedAt:serverTimestamp()
+      })));
+    }
+    workspaceSyncReady=true;
+    if(localStorage.getItem(pendingKey)==="1") scheduleWorkspaceSync();
+    workspaceUnsubscribers=workspaceCollections.map(key=>onSnapshot(
+      workspaceRef(uid,key),
+      {includeMetadataChanges:true},
+      snapshot=>{
+        if(!snapshot.exists()||snapshot.metadata.hasPendingWrites)return;
+        // Ne jamais appliquer une copie distante tant que cet appareil a des
+        // modifications locales non confirmées : elles doivent d'abord être envoyées.
+        if(localStorage.getItem("atelierMI_cloud_pending_"+uid+"_v1")==="1"){
+          scheduleWorkspaceSync();
+          return;
+        }
+        const values=snapshot.data()?.items;
+        db[key]=Array.isArray(values)?values:[];
+        localStorage.setItem(DB_KEY,JSON.stringify(db));
+        render();
+        updateWorkspaceSyncStatus("Synchronisé","Les données de ton compte sont synchronisées. Les changements effectués sur un autre appareil seront récupérés automatiquement.");
+      },
+      error=>{
+        console.error("Atelier MI : écoute cloud interrompue",error);
+        updateWorkspaceSyncStatus(navigator.onLine?"Connexion instable":"Hors connexion",
+          "Les données locales restent disponibles. La synchronisation reprendra dès que possible.");
+      }
+    ));
+    if(localStorage.getItem("atelierMI_cloud_pending_"+uid+"_v1")==="1"){
+      updateWorkspaceSyncStatus("En attente","Des modifications locales doivent encore être confirmées par Firebase.");
+    }else{
+      updateWorkspaceSyncStatus("Synchronisé",persistenceReady
+        ?"Synchronisation active. Les modifications hors connexion seront mises en attente."
+        :"Synchronisation active lorsque l'appareil est connecté à Internet.");
+    }
+  }catch(error){
+    console.error("Atelier MI : initialisation cloud impossible",error);
+    workspaceSyncReady=false;
+    updateWorkspaceSyncStatus(navigator.onLine?"Connexion au cloud impossible":"Hors connexion",
+      "Tes données locales sont conservées. Atelier MI réessaiera la synchronisation lorsque la connexion sera disponible.");
+  }
+}
+window.addEventListener("online",()=>{
+  if(!auth.currentUser)return;
+  // Une initialisation interrompue est reprise ; sinon, renvoyer les modifications
+  // locales qui seraient encore en attente après une erreur réseau.
+  if(!workspaceSyncReady){
+    initializeWorkspaceSync(auth.currentUser);
+  }else if(localStorage.getItem("atelierMI_cloud_pending_"+auth.currentUser.uid+"_v1")==="1"){
+    scheduleWorkspaceSync();
+  }
+});
+window.addEventListener("offline",()=>{
+  updateWorkspaceSyncStatus("Hors connexion","Tu peux continuer à travailler. Les modifications seront synchronisées au retour d'Internet.");
+});
+
+const authScreen=document.getElementById("authScreen");
+const appShell=document.querySelector(".app");
+const welcome=document.getElementById("authWelcome");
+const registerView=document.getElementById("registerView");
+const loginView=document.getElementById("loginView");
+const showView=(view)=>{
+  welcome.classList.toggle("hidden",view!=="welcome");
+  registerView.classList.toggle("hidden",view!=="register");
+  loginView.classList.toggle("hidden",view!=="login");
+  document.getElementById("registerMessage").textContent="";
+  document.getElementById("loginMessage").textContent="";
+};
+document.getElementById("showRegister").onclick=()=>showView("register");
+document.getElementById("showLogin").onclick=()=>showView("login");
+document.getElementById("registerBack").onclick=()=>showView("welcome");
+document.getElementById("loginBack").onclick=()=>showView("welcome");
+document.getElementById("registerToLogin").onclick=()=>showView("login");
+document.getElementById("loginToRegister").onclick=()=>showView("register");
+
+const friendlyError=(error)=>{
+  const code=error?.code||"";
+  if(code==="auth/email-already-in-use")return "Cette adresse e-mail possède déjà un compte. Utilise « Se connecter ».";
+  if(code==="auth/invalid-email")return "L'adresse e-mail n'est pas valide.";
+  if(code==="auth/weak-password")return "Le mot de passe doit contenir au moins 6 caractères.";
+  if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")return "Adresse e-mail ou mot de passe incorrect.";
+  if(code==="auth/network-request-failed")return "Connexion Internet indisponible. Réessaie lorsque tu seras connecté.";
+  if(code==="auth/too-many-requests")return "Trop de tentatives. Patiente un moment avant de réessayer.";
+  return "Une erreur est survenue. Vérifie les informations et réessaie.";
+};
+
+document.getElementById("registerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const message=document.getElementById("registerMessage");
+  const submit=document.getElementById("registerSubmit");
+  const lastName=document.getElementById("regLastName").value.trim();
+  const firstName=document.getElementById("regFirstName").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPassword").value;
+  const confirmPassword=document.getElementById("regConfirm").value;
+  const company=document.getElementById("regCompany").value.trim();
+  const phone=document.getElementById("regPhone").value.trim();
+  if(password!==confirmPassword){message.textContent="Les deux mots de passe ne correspondent pas.";return;}
+  if(password.length<6){message.textContent="Le mot de passe doit contenir au moins 6 caractères.";return;}
+  submit.disabled=true;submit.textContent="Création du compte...";
+  try{
+    const credential=await createUserWithEmailAndPassword(auth,email,password);
+    const profile={lastName,firstName,email,company,phone,createdAt:new Date().toISOString()};
+    localStorage.setItem("atelierMI_profile_"+credential.user.uid,JSON.stringify(profile));
+    await updateProfile(credential.user,{displayName:[firstName,lastName].filter(Boolean).join(" ")});
+    try{
+      await setDoc(doc(firestore,"users",credential.user.uid,"profile","main"),profile);
+      window.atelierProfile=profile;
+    }catch(profileError){
+      console.error("Profil non enregistré dans Firestore",profileError);
+      localStorage.setItem("atelierMI_profile_"+credential.user.uid,JSON.stringify(profile));
+      message.textContent="Compte créé. Le profil sera enregistré en ligne lorsque la connexion sera rétablie.";
+    }
+    form.reset();
+  }catch(error){
+    message.textContent=friendlyError(error);
+    console.error(error);
+  }finally{
+    submit.disabled=false;submit.textContent="Créer mon compte";
+  }
+});
+
+document.getElementById("forgotPasswordButton").addEventListener("click",async()=>{
+  const emailInput=document.getElementById("loginEmail");
+  const message=document.getElementById("loginMessage");
+  const button=document.getElementById("forgotPasswordButton");
+  const email=emailInput.value.trim();
+  message.textContent="";
+  if(!email){
+    message.textContent="Saisis d'abord ton adresse e-mail dans le champ ci-dessus.";
+    emailInput.focus();
+    return;
+  }
+  if(!emailInput.checkValidity()){
+    message.textContent="Saisis une adresse e-mail valide.";
+    emailInput.focus();
+    return;
+  }
+  button.disabled=true;
+  button.textContent="Envoi en cours...";
+  try{
+    auth.languageCode="fr";
+    await sendPasswordResetEmail(auth,email);
+    message.textContent="Si un compte correspond à cette adresse, un e-mail de réinitialisation a été envoyé. Vérifie aussi tes courriers indésirables.";
+  }catch(error){
+    console.error("Atelier MI : envoi du lien de réinitialisation impossible",error);
+    if(error?.code==="auth/invalid-email"){
+      message.textContent="L'adresse e-mail n'est pas valide.";
+    }else if(error?.code==="auth/network-request-failed"){
+      message.textContent="Connexion Internet indisponible. Réessaie lorsque tu seras connecté.";
+    }else if(error?.code==="auth/too-many-requests"){
+      message.textContent="Trop de demandes. Patiente un moment avant de réessayer.";
+    }else{
+      message.textContent="Impossible d'envoyer le lien pour le moment. Vérifie ta connexion et réessaie.";
+    }
+  }finally{
+    button.disabled=false;
+    button.textContent="Mot de passe oublié ?";
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget;
+  const message=document.getElementById("loginMessage");
+  const submit=document.getElementById("loginSubmit");
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  submit.disabled=true;submit.textContent="Connexion...";
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    form.reset();
+  }catch(error){
+    message.textContent=friendlyError(error);
+    console.error(error);
+  }finally{
+    submit.disabled=false;submit.textContent="Se connecter";
+  }
+});
+
+document.getElementById("authButton").onclick=async()=>{
+  if(!auth.currentUser)return;
+  if(confirm("Veux-tu te déconnecter de ton espace Atelier MI ?")){
+    await signOut(auth);
+  }
+};
+
+async function saveProfilePhoto(dataUrl){
+ const message=document.getElementById("photoMessage");
+ const user=auth.currentUser;
+ if(!user){if(message)message.textContent="Connecte-toi pour enregistrer une photo.";return;}
+ if(message)message.textContent="Enregistrement de la photo...";
+ try{
+  const profile={...(window.atelierProfile||{}),photoDataUrl:dataUrl,email:user.email||""};
+  await setDoc(doc(firestore,"users",user.uid,"profile","main"),profile,{merge:true});
+  window.atelierProfile=profile;
+  localStorage.setItem("atelierMI_profile_"+user.uid,JSON.stringify(profile));
+  window.profileEditMode=false;
+  renderAccount();
+  toast(dataUrl?"Photo de profil enregistrée.":"Photo de profil supprimée.");
+ }catch(error){
+  console.error("Atelier MI : enregistrement de la photo impossible",error);
+  if(message)message.textContent="Impossible d'enregistrer la photo. Vérifie ta connexion Internet.";
+ }
+}
+document.addEventListener("change",async event=>{
+ if(event.target.id!=="profilePhotoInput")return;
+ const file=event.target.files?.[0];
+ if(!file)return;
+ const message=document.getElementById("photoMessage");
+ if(!file.type.startsWith("image/")){if(message)message.textContent="Choisis un fichier image.";event.target.value="";return;}
+ if(file.size>5*1024*1024){if(message)message.textContent="La photo doit faire 5 Mo maximum.";event.target.value="";return;}
+ if(message)message.textContent="Préparation de la photo...";
+ try{
+  const dataUrl=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onerror=()=>reject(new Error("Lecture du fichier impossible"));
+   reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>reject(new Error("Image non valide"));
+    img.onload=()=>{
+     const max=320,scale=Math.min(1,max/Math.max(img.width,img.height));
+     const canvas=document.createElement("canvas");
+     canvas.width=Math.max(1,Math.round(img.width*scale));
+     canvas.height=Math.max(1,Math.round(img.height*scale));
+     const ctx=canvas.getContext("2d");
+     ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     resolve(canvas.toDataURL("image/jpeg",0.72));
+    };
+    img.src=reader.result;
+   };
+   reader.readAsDataURL(file);
+  });
+  await saveProfilePhoto(dataUrl);
+ }catch(error){
+  console.error(error);
+  if(message)message.textContent="Impossible de lire cette image. Essaie une autre photo.";
+ }
+});
+document.addEventListener("click",async event=>{
+ if(event.target.closest("#removeProfilePhoto")){
+  if(!confirm("Supprimer définitivement la photo de profil ?"))return;
+  if(!await requireAccountPassword("Pour supprimer ta photo de profil, saisis le mot de passe de ton compte Atelier MI."))return;
+  await saveProfilePhoto("");return;
+ }
+ const photoButton=event.target.closest("[data-open-profile-photo]");
+ if(!photoButton)return;
+ const src=window.atelierProfile?.photoDataUrl;
+ if(!src)return;
+ const overlay=document.createElement("div");
+ overlay.className="profile-photo-lightbox";
+ overlay.setAttribute("role","dialog");
+ overlay.setAttribute("aria-modal","true");
+ overlay.setAttribute("aria-label","Photo de profil agrandie");
+ const image=document.createElement("img");
+ image.src=src;
+ image.alt="Photo de profil agrandie";
+ const close=document.createElement("button");
+ close.type="button";
+ close.className="profile-photo-lightbox-close";
+ close.setAttribute("aria-label","Fermer");
+ close.textContent="×";
+ const dismiss=()=>{overlay.remove();document.removeEventListener("keydown",onKey);};
+ const onKey=e=>{if(e.key==="Escape")dismiss();};
+ close.addEventListener("click",dismiss);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)dismiss();});
+ overlay.append(image,close);
+ document.body.appendChild(overlay);
+ document.addEventListener("keydown",onKey);
+ close.focus();
+});
+document.addEventListener("submit",async event=>{
+  if(event.target.id!=="profileForm")return;
+  event.preventDefault();
+  const form=event.target;
+  const message=document.getElementById("profileMessage");
+  const data=Object.fromEntries(new FormData(form).entries());
+  const profile={
+    ...(window.atelierProfile||{}),
+    lastName:String(data.lastName||"").trim(),
+    firstName:String(data.firstName||"").trim(),
+    company:String(data.company||"").trim(),
+    phone:String(data.phone||"").trim(),
+    email:auth.currentUser?.email||""
+  };
+  const button=form.querySelector('button[type="submit"]');
+  button.disabled=true;button.textContent="Enregistrement...";
+  try{
+    await setDoc(doc(firestore,"users",auth.currentUser.uid,"profile","main"),profile,{merge:true});
+    window.atelierProfile=profile;
+    localStorage.setItem("atelierMI_profile_"+auth.currentUser.uid,JSON.stringify(profile));
+    message.textContent="Profil enregistré avec succès.";
+    window.profileEditMode=false;
+    renderAccount();
+    toast("Profil professionnel mis à jour.");
+  }catch(error){
+    console.error(error);
+    message.textContent="Impossible d'enregistrer le profil en ligne. Vérifie ta connexion.";
+  }finally{
+    button.disabled=false;button.textContent="Enregistrer mon profil";
+  }
+});
+
+// Afficher l'application dès que Firebase confirme l'état de connexion.
+// Le chargement du cloud et du profil se poursuit ensuite en arrière-plan.
+onAuthStateChanged(auth,(user)=>{
+  window.currentUser=user;
+  window.setAtelierCurrentUser(user);
+  document.getElementById("authLoading")?.classList.add("hidden");
+  if(user){
+    authScreen.classList.add("hidden");
+    authScreen.style.display="none";
+    appShell.style.display="flex";
+    document.getElementById("authStatus").textContent="● "+(user.email||"Connecté");
+    document.getElementById("authButton").textContent="Déconnexion";
+    window.switchUserData(user.uid);
+
+    // Afficher immédiatement le profil local s'il existe.
+    const saved=localStorage.getItem("atelierMI_profile_"+user.uid);
+    window.atelierProfile=saved?JSON.parse(saved):{
+      firstName:user.displayName||"",lastName:"",email:user.email||"",company:"",phone:""
+    };
+    render();
+
+    // Ces opérations réseau ne doivent jamais maintenir l'écran de démarrage.
+    initializeWorkspaceSync(user).catch(error=>{
+      console.error("Atelier MI : synchronisation en arrière-plan impossible",error);
+    });
+    getDoc(doc(firestore,"users",user.uid,"profile","main")).then(profileSnap=>{
+      if(auth.currentUser?.uid!==user.uid)return;
+      if(profileSnap.exists()){
+        window.atelierProfile=profileSnap.data();
+        localStorage.setItem("atelierMI_profile_"+user.uid,JSON.stringify(window.atelierProfile));
+        if(window.currentPage==="account")window.renderAccount?.();
+      }
+    }).catch(error=>{
+      console.warn("Atelier MI : profil cloud indisponible, utilisation du profil local",error);
+    });
+  }else{
+    window.currentUser=null;
+    appShell.style.display="none";
+    authScreen.classList.remove("hidden");
+    authScreen.style.display="flex";
+    document.getElementById("authStatus").textContent="● Déconnecté";
+    document.getElementById("authButton").textContent="Connexion";
+    window.atelierProfile=null;
+    workspaceSyncReady=false;
+    stopWorkspaceListeners();
+    updateWorkspaceSyncStatus("Déconnecté","Connecte-toi pour accéder à la synchronisation de tes données.");
+    showView("welcome");
+  }
+  document.getElementById("authLoading")?.classList.add("hidden");
+});
+</script>
+  
+<script>
+  // Diagnostic de secours : éviter un écran de vérification infini si le module Firebase échoue.
+  (function(){
+    const showStartupIssue = detail => {
+      const loading = document.getElementById("authLoading");
+      if (!loading || loading.classList.contains("hidden")) return;
+      const message = loading.querySelector("span");
+      if (message) message.textContent = "Le démarrage d'Atelier MI a rencontré un problème. Recharge la page.";
+      let info = document.getElementById("startupDiagnostic");
+      if (!info) {
+        info = document.createElement("small");
+        info.id = "startupDiagnostic";
+        info.style.cssText = "display:block;max-width:280px;margin:12px auto 0;color:#fca5a5;font-size:11px;overflow-wrap:anywhere";
+        loading.appendChild(info);
+      }
+      info.textContent = detail ? "Détail technique : " + String(detail).slice(0,180) : "La vérification de session n'a pas répondu après 15 secondes.";
+    };
+    window.addEventListener("error", event => {
+      showStartupIssue(event.message || event.error?.message || event.target?.src || "Erreur JavaScript ou chargement d'un script");
+    }, true);
+    window.addEventListener("unhandledrejection", event => {
+      showStartupIssue(event.reason?.message || event.reason || "Erreur asynchrone");
+    });
+    window.setTimeout(() => showStartupIssue("Aucune réponse du module de connexion après 15 secondes."), 15000);
+  })();
+</script>
+
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
@@ -402,6 +1291,45 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     });
   });
 }
+</script>
+
+<script>
+(function(){
+ document.addEventListener("click",function(event){
+  const button=event.target.closest("[data-toggle-password]");
+  if(!button)return;
+  const input=document.getElementById(button.dataset.togglePassword);
+  if(!input)return;
+  const show=input.type==="password";
+  input.type=show?"text":"password";
+  button.setAttribute("aria-pressed",show?"true":"false");
+  button.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe");
+  button.textContent=show?"🙈":"👁";
+ });
+ window.atelierAskPassword=function(message){
+  return new Promise(resolve=>{
+   const overlay=document.createElement("div");
+   overlay.className="password-confirm-overlay";
+   overlay.innerHTML='<div class="password-confirm-card" role="dialog" aria-modal="true" aria-labelledby="passwordConfirmTitle"><h3 id="passwordConfirmTitle">Confirmer ton identité</h3><p></p><div class="password-field"><input type="password" autocomplete="current-password" placeholder="Ton mot de passe" required><button class="password-toggle" type="button" data-password-modal-toggle aria-label="Afficher le mot de passe" aria-pressed="false">👁</button></div><div class="password-confirm-actions"><button type="button" class="password-confirm-cancel">Annuler</button><button type="button" class="password-confirm-submit">Confirmer</button></div></div>';
+   overlay.querySelector("p").textContent=message;
+   const input=overlay.querySelector("input");
+   const finish=value=>{overlay.remove();resolve(value);};
+   overlay.querySelector(".password-confirm-cancel").addEventListener("click",()=>finish(null));
+   overlay.querySelector(".password-confirm-submit").addEventListener("click",()=>{if(!input.value.trim()){input.focus();return;}finish(input.value);});
+   overlay.querySelector("[data-password-modal-toggle]").addEventListener("click",event=>{
+    const button=event.currentTarget,show=input.type==="password";
+    input.type=show?"text":"password";
+    button.textContent=show?"🙈":"👁";
+    button.setAttribute("aria-pressed",show?"true":"false");
+    button.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe");
+   });
+   overlay.addEventListener("click",event=>{if(event.target===overlay)finish(null);});
+   input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();overlay.querySelector(".password-confirm-submit").click();}if(event.key==="Escape")finish(null);});
+   document.body.appendChild(overlay);
+   input.focus();
+  });
+ };
+})();
 </script>
 </body>
 </html>
